@@ -1,0 +1,10 @@
+{
+ "split": "pilot_v1",
+ "planned": 100,
+ "finished_of_planned": 100,
+ "finished_share": 1.0,
+ "usable_runs": 100,
+ "reserve_used": 0,
+ "helped_by_smaller_steps": 0,
+ "solver": "32dc62a9995868b3d9566a9d248d76530fc2484dbac2d4ae0ef0718fc3f26108"
+}
