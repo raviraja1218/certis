@@ -1,0 +1,22 @@
+{
+ "browser": "Safari",
+ "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
+ "results": {
+  "3D automatic": {
+   "pass": true,
+   "detail": "WebGL2, block visible: true"
+  },
+  "3D WebGL2 fallback": {
+   "pass": true,
+   "detail": "WebGL2, block visible: true"
+  },
+  "ONNX WASM": {
+   "pass": true,
+   "detail": "relative error 4.2e-7, first run 32 ms"
+  },
+  "ONNX WebGPU": {
+   "pass": false,
+   "detail": "no WebGPU here, use WASM"
+  }
+ }
+}

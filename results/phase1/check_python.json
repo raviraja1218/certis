@@ -1,0 +1,39 @@
+{
+ "system": "macOS 15.3.1 arm64, Python 3.12.16",
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.16.0",
+  "onnx": "1.24.0",
+  "onnxscript": "0.7.2",
+  "onnxruntime": "1.32.0",
+  "mujoco": "4.2.0",
+  "meshio": "5.3.5"
+ },
+ "results": {
+  "SciPy sparse solve": {
+   "pass": true,
+   "detail": "3600 unknowns, relative error 9.1e-16"
+  },
+  "NumPy mesh": {
+   "pass": true,
+   "detail": "1200 points, 4320 tetrahedra, volume 24000.000 mm3 (replaces Gmsh)"
+  },
+  "PyTorch CPU": {
+   "pass": true,
+   "detail": "output (1200, 3), gradient (128, 30)"
+  },
+  "PyTorch MPS": {
+   "pass": true,
+   "detail": "CPU vs MPS: output 4.7e-07, gradient 3.5e-07"
+  },
+  "ONNX export": {
+   "pass": true,
+   "detail": "PyTorch vs ONNX 3.1e-07, file 90 KB"
+  },
+  "MuJoCo soft body": {
+   "pass": true,
+   "detail": "75 points, mean height 0.100 -> 0.021 m after 2500 steps, 0 warnings"
+  }
+ }
+}

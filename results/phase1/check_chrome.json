@@ -1,0 +1,22 @@
+{
+ "browser": "Chrome",
+ "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+ "results": {
+  "3D automatic": {
+   "pass": true,
+   "detail": "WebGPU, block visible: true"
+  },
+  "3D WebGL2 fallback": {
+   "pass": true,
+   "detail": "WebGL2, block visible: true"
+  },
+  "ONNX WASM": {
+   "pass": true,
+   "detail": "relative error 4.2e-7, first run 29 ms"
+  },
+  "ONNX WebGPU": {
+   "pass": true,
+   "detail": "relative error 5.2e-7, first run 28 ms"
+  }
+ }
+}
