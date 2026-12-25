@@ -8,3 +8,4 @@ newton_max_iterations: 30
 newton_relative_tolerance: 1.0e-8
 line_search_shrink: 0.5
 line_search_max_halvings: 20
+grip_radius_mm: 6.0
