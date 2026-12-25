@@ -98,6 +98,20 @@ class Solver:
             x, energy = x + part * move, new
         return x, False, residual, iteration
 
+    def step(self, x, move, allow_halving=True):
+        """One gripper step from any settled shape x. Closed-loop control uses this directly.
+        Returns the new shape, whether it converged, the residual, iterations and halvings."""
+        for halvings in range(self.settings["step_max_halvings"] + 1 if allow_halving else 1):
+            new, ok, used = x, True, 0
+            for _ in range(2**halvings):
+                new, ok, residual, count = self._settle(new, np.asarray(move, float) / 2**halvings)
+                used += count
+                if not ok:
+                    break
+            if ok:
+                break
+        return new, ok, residual, used, halvings
+
     def run(self, path, allow_halving=True):
         """path: gripper movement at every step, [T, 3] mm, starting with zero."""
         path = np.asarray(path, float)
@@ -110,16 +124,8 @@ class Solver:
         out.converged[0], out.residual[0] = True, 0.0
         x = body.points.copy()
         for t in range(1, steps):
-            start, move = time.perf_counter(), path[t] - path[t - 1]
-            for halvings in range(self.settings["step_max_halvings"] + 1 if allow_halving else 1):
-                new, ok, used = x, True, 0
-                for _ in range(2**halvings):
-                    new, ok, residual, count = self._settle(new, move / 2**halvings)
-                    used += count
-                    if not ok:
-                        break
-                if ok:
-                    break
+            start = time.perf_counter()
+            new, ok, residual, used, halvings = self.step(x, path[t] - path[t - 1], allow_halving)
             out.residual[t], out.iterations[t], out.halvings[t] = residual, used, halvings
             out.seconds[t] = time.perf_counter() - start
             if not ok:

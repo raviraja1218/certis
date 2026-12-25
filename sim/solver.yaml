@@ -1,5 +1,5 @@
-# Solver settings. DRAFT: tuned in Phase 2, frozen in step 2.5.
-status: draft
+# Solver settings. FROZEN in step 2.5. A change needs a new solver version.
+status: frozen
 gripper_steps: 40
 gripper_steps_fallback: 30
 strain_radius_mm: 6.0

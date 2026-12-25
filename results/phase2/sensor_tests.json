@@ -1,0 +1,13 @@
+{
+ "same_seed_same_arrays": true,
+ "other_seed_changes_only_noise": true,
+ "shapes_match_contract": true,
+ "camera_points_on_top": true,
+ "camera_noise_mm": 0.49907463585977674,
+ "camera_noise_wanted_mm": 0.5,
+ "camera_noise_in_run_mm": 0.4983915486125059,
+ "force_noise_n": 0.020027382648603046,
+ "force_noise_wanted_n": 0.02,
+ "tear_found_at_the_right_step": true,
+ "no_tear_exactly_at_the_limit": true
+}

@@ -1,0 +1,14 @@
+{
+ "machine": "arm64",
+ "system": "macOS-15.3.1-arm64-arm-64bit",
+ "gripper_steps": 40,
+ "median_step_s": 0.2407132915686816,
+ "p95_step_s": 0.4676837292208802,
+ "median_by_law_s": {
+  "neo_hookean": 0.23286527046002448,
+  "ogden": 0.45990239549428225,
+  "yeoh": 0.23147731251083314
+ },
+ "hours_for_2000_runs": 5.926752195948557,
+ "peak_memory_gb": 0.3678741455078125
+}
