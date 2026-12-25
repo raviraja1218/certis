@@ -11,9 +11,11 @@ normal:
   band_width_mm: [8.0, 15.0]
   camera_noise_mm: 0.5
   force_noise_n: 0.02
-  path_length_mm: null
-  path_curvature: null
-  grip_position_mm: null
+  grip_y_mm: [0.0, 50.0]
+  pull_mm: [0.0, 25.0]
+  side_mm: [-15.0, 15.0]
+  lift_mm: [15.0, 45.0]
+  bend_mm: [-10.0, 10.0]
 
 # Each out-of-range set changes only these values and keeps the rest from normal.
 ood_material:

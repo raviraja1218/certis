@@ -1,0 +1,72 @@
+[
+ {
+  "seed": 2000,
+  "law": "neo_hookean",
+  "finished": true,
+  "shapes_ok": true,
+  "edge_movement_mm": 0.0,
+  "largest_force_n": 1.242695927619934,
+  "force_rising_steps": 1.0,
+  "largest_force_jump": 0.0007891933782957494,
+  "largest_band_strain": 0.34587207436561584,
+  "tear_limit": 0.36179211894357177,
+  "tear_step": -1,
+  "ok": true
+ },
+ {
+  "seed": 2001,
+  "law": "neo_hookean",
+  "finished": true,
+  "shapes_ok": true,
+  "edge_movement_mm": 0.0,
+  "largest_force_n": 1.3240314722061157,
+  "force_rising_steps": 1.0,
+  "largest_force_jump": 0.0004101688682567328,
+  "largest_band_strain": 0.36761271953582764,
+  "tear_limit": 0.3079947350271971,
+  "tear_step": 34,
+  "ok": true
+ },
+ {
+  "seed": 2002,
+  "law": "neo_hookean",
+  "finished": true,
+  "shapes_ok": true,
+  "edge_movement_mm": 0.0,
+  "largest_force_n": 1.9903759956359863,
+  "force_rising_steps": 1.0,
+  "largest_force_jump": 0.0008937604143284261,
+  "largest_band_strain": 0.33440425992012024,
+  "tear_limit": 0.3731305031343194,
+  "tear_step": -1,
+  "ok": true
+ },
+ {
+  "seed": 2003,
+  "law": "yeoh",
+  "finished": true,
+  "shapes_ok": true,
+  "edge_movement_mm": 0.0,
+  "largest_force_n": 0.4957989454269409,
+  "force_rising_steps": 1.0,
+  "largest_force_jump": 0.0012680406216531992,
+  "largest_band_strain": 0.1765989065170288,
+  "tear_limit": 0.44553182024225,
+  "tear_step": -1,
+  "ok": true
+ },
+ {
+  "seed": 2004,
+  "law": "ogden",
+  "finished": true,
+  "shapes_ok": true,
+  "edge_movement_mm": 0.0,
+  "largest_force_n": 1.5575166940689087,
+  "force_rising_steps": 1.0,
+  "largest_force_jump": 0.000550674507394433,
+  "largest_band_strain": 0.1755240261554718,
+  "tear_limit": 0.3372728708486873,
+  "tear_step": -1,
+  "ok": true
+ }
+]
