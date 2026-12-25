@@ -1,0 +1,33 @@
+# Data ranges. DRAFT: tuned in the pilot, frozen in step 3.5.
+# null means not decided yet. No null may remain when this file is frozen.
+status: draft
+
+normal:
+  material_law: [neo_hookean]
+  shear_modulus_kpa: [2.0, 15.0]
+  poisson_ratio: [0.40, 0.48]
+  tear_strain: [0.20, 0.45]
+  thickness_mm: [4.0, 8.0]
+  band_width_mm: [8.0, 15.0]
+  camera_noise_mm: 0.5
+  force_noise_n: 0.02
+  path_length_mm: null
+  path_curvature: null
+  grip_position_mm: null
+
+# Each out-of-range set changes only these values and keeps the rest from normal.
+ood_material:
+  shear_modulus_kpa: [[1.0, 2.0], [15.0, 30.0]]
+  tear_strain: [0.12, 0.20]
+ood_model:
+  material_law: [yeoh, ogden]
+  law_parameters: null
+ood_shape:
+  thickness_mm: [10.0, 12.0]
+  band_width_mm: null
+ood_noise:
+  camera_noise_mm: 2.0
+  force_noise_n: 0.1
+
+# Step 6.2 needs wrong-law runs in the pilot, so the pilot mixes the laws.
+pilot_law_share: {neo_hookean: 0.8, yeoh: 0.1, ogden: 0.1}

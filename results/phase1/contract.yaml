@@ -1,0 +1,115 @@
+# CERTIS contract v1. Frozen when Phase 1 is locked. Never edit after that.
+# Tunable numbers are not here: see sim/solver.yaml and results/phase3/ranges.yaml.
+version: 1
+
+units:
+  length: mm
+  force: N
+  stiffness_input: kPa
+  stress: N/mm2
+  kpa_to_n_per_mm2: 0.001
+  strain: Green-Lagrange, no unit
+
+precision:
+  solver: float64
+  network: float32
+  storage: float32
+  relative_error: max(abs(a - b)) / max(abs(b)), where b is the reference
+
+mesh:
+  size_mm: [80.0, 50.0, 6.0]
+  cells: [24, 15, 2]
+  fine_cells: [36, 24, 3]
+  points: 1200
+  tetrahedra: 4320
+  volume_mm3: 24000.0
+  clamped_edge: x = 0
+  attachment_band: elements whose centre has x <= band_width_mm
+
+# T = gripper_steps + 1 (step 0 is the rest shape). gripper_steps is in sim/solver.yaml.
+# N = points, M = tetrahedra, C = camera points.
+arrays:
+  camera_points: 64
+  shapes:
+    displacement_mm: [T, N, 3]
+    strain_averaged: [T, M]
+    gripper_target_mm: [T, 3]
+    force_true_n: [T, 3]
+    force_measured_n: [T, 3]
+    camera_measured_mm: [T, C, 3]
+    converged: [T]
+
+# Seeds of a split: seed_start up to seed_start + count + reserve - 1.
+# Failed runs stay in the log and are replaced from the reserve, in order.
+splits:
+  solver_check:  {seed_start: 1000,   count: 50,   reserve: 0,   group: check,  used_in: "2.3"}
+  first_look:    {seed_start: 2000,   count: 5,    reserve: 0,   group: check,  used_in: "3.1"}
+  pilot_v1:      {seed_start: 10000,  count: 100,  reserve: 20,  group: pilot,  used_in: "3.2-3.5, 6.2"}
+  pilot_v2:      {seed_start: 11000,  count: 100,  reserve: 20,  group: pilot,  used_in: "only if 3.3 misses its target"}
+  train:         {seed_start: 20000,  count: 1000, reserve: 200, group: main,   used_in: "Phase 5"}
+  val:           {seed_start: 30000,  count: 100,  reserve: 20,  group: main,   used_in: "Phase 5, 6.2, 6.3"}
+  cal:           {seed_start: 40000,  count: 200,  reserve: 40,  group: main,   used_in: "6.3"}
+  test:          {seed_start: 50000,  count: 200,  reserve: 40,  group: main,   used_in: "6.4, 6.5, Phase 7"}
+  ood_material:  {seed_start: 60000,  count: 100,  reserve: 20,  group: main,   used_in: "6.5"}
+  ood_model:     {seed_start: 70000,  count: 100,  reserve: 20,  group: main,   used_in: "6.5"}
+  ood_shape:     {seed_start: 80000,  count: 100,  reserve: 20,  group: main,   used_in: "6.5"}
+  ood_noise:     {seed_start: 90000,  count: 100,  reserve: 20,  group: main,   used_in: "6.5"}
+  control_dev:   {seed_start: 100000, count: 50,   reserve: 10,  group: control, used_in: "7.2"}
+  control_cal:   {seed_start: 110000, count: 200,  reserve: 40,  group: control, used_in: "7.3"}
+  control_test:  {seed_start: 120000, count: 200,  reserve: 40,  group: control, used_in: "7.4, 7.5"}
+
+pilot_risk_test: {train: 70, test: 30}
+
+training_seeds:
+  correction: [0, 1, 2]
+  encoder: [0, 1, 2, 3, 4]
+
+calibration:
+  alpha: 0.10
+  alpha_fallback: 0.05
+  score: one per run, the worst step
+  rank: ceil((n + 1) * (1 - alpha))
+  rank_for_200_runs: 181
+
+rules:
+  - Run python tools/lock.py verify before every phase.
+  - Never edit a locked folder. Make a new version folder.
+  - Never change a target after seeing the result. Record the miss and use its fallback.
+  - Read the test split only in 6.4, 6.5 and Phase 7.
+  - Commit and back up at every lock.
+
+targets:
+  browser_match:          {step: "1.5", rule: "<",  value: 1.0e-4, fallback: Use WebGL2 for drawing and WASM for the network}
+  inverted_elements:      {step: "2.1", rule: "==", value: 0,      fallback: Fix the mesh. No data is made without this}
+  derivative_error:       {step: "2.2", rule: "<=", value: 1.0e-6, fallback: Fix the material code. No data is made without this}
+  converged_share:        {step: "2.3", rule: ">=", value: 0.98,   fallback: Halve the gripper step}
+  stretch_error:          {step: "2.4", rule: "<=", value: 0.02,   fallback: Fix the solver. No data is made without this}
+  mesh_strain_change:     {step: "2.4", rule: "<",  value: 0.05,   fallback: Widen the averaging radius to 6 mm and repeat 2.4}
+  step_seconds:           {step: "2.5", rule: "<",  value: 0.5,    fallback: Use 30 gripper steps. Never a coarser mesh}
+  pilot_finished:         {step: "3.2", rule: ">=", value: 0.98,   fallback: Halve the gripper step}
+  tear_share:             {step: "3.3", rule: between, value: [0.10, 0.40], fallback: Change the path length or tear range and make pilot_v2}
+  residual_correlation:   {step: "3.4", rule: ">=", value: 0.5,    fallback: "0.3 to 0.5: add ensemble spread. Below 0.3: use ensemble spread as the main signal"}
+  pilot_neural_gain:      {step: "3.4", rule: ">=", value: 0.10,   fallback: Keep the linear model as the engine}
+  train_val_finished:     {step: "4.2", rule: ">=", value: 0.98,   fallback: Use reserve seeds. If time is short cut train to 600 runs}
+  cal_test_finished:      {step: "4.3", rule: ">=", value: 0.98,   fallback: Use reserve seeds. Never cut these sets}
+  ood_finished:           {step: "4.4", rule: ">=", value: 0.95,   fallback: Use reserve seeds}
+  missing_values:         {step: "4.5", rule: "==", value: 0,      fallback: Replace the run from the reserve}
+  split_leaks:            {step: "4.5", rule: "==", value: 0,      fallback: Remove the leak before Phase 5}
+  shape_error:            {step: "5.1", rule: "<",  value: 0.05,   fallback: Record it and report it}
+  neural_gain:            {step: "5.2", rule: ">=", value: 0.10,   fallback: Ship the linear model and record it}
+  speedup:                {step: "5.3", rule: ">=", value: 10,     fallback: "5 to 10: continue and report. Below 5: website uses saved runs only"}
+  stiffness_error:        {step: "5.4", rule: "<",  value: 0.15,   fallback: Use wider uncertainty in Phase 6}
+  onnx_match:             {step: "5.5", rule: "<",  value: 1.0e-4, fallback: Fix the export before the lock}
+  residual_match:         {step: "6.1", rule: "<=", value: 1.0e-6, fallback: Fix the residual code before 6.2}
+  wrong_material_auroc:   {step: "6.2", rule: ">=", value: 0.80,   fallback: Record it and report it}
+  coverage:               {step: "6.4", rule: between, value: [0.83, 0.96], fallback: "Look for a code error. If none, keep the result and use the 95% bound in Phase 7"}
+  ood_coverage:           {step: "6.5", rule: ">=", value: 0.85,   fallback: Controller stops whenever the force mismatch is high}
+  unsafe_commands:        {step: "7.1", rule: "==", value: 0,      fallback: Fix the filter before 7.2}
+  tear_reduction:         {step: "7.5", rule: ">=", value: 0.50,   fallback: Report the true rate. If a simpler method wins say so}
+  extra_time:             {step: "7.5", rule: "<=", value: 0.20,   fallback: Report the true time cost}
+  frames_per_second:      {step: "8.1", rule: ">=", value: 60,     fallback: Use the WebGL2 version}
+  first_view_seconds:     {step: "8.1", rule: "<",  value: 3,      fallback: Record it and report it}
+  live_steps_under_16ms:  {step: "8.2", rule: ">=", value: 0.95,   fallback: "Run the model at 30 steps per second. If still slow, use saved runs labelled Precomputed"}
+  live_match:             {step: "8.2", rule: "<",  value: 1.0e-3, fallback: Use saved runs labelled Precomputed}
+  sample_files_handled:   {step: "8.3", rule: "==", value: 20,     fallback: Fix the file checks before release}
+  wrong_site_numbers:     {step: "8.4", rule: "==", value: 0,      fallback: Fix the page before release}
