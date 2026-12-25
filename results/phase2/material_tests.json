@@ -1,0 +1,44 @@
+{
+ "neo_hookean": {
+  "stress_vs_numerical": 1.0375989491098477e-11,
+  "tangent_vs_numerical": 3.1405206972646976e-11,
+  "mesh_force_vs_numerical": 1.037384493202713e-10,
+  "mesh_stiffness_vs_numerical": 1.5705364100604234e-10,
+  "stiffness_not_symmetric": 1.76434840488058e-16,
+  "force_at_rest": 7.919933570420143e-15,
+  "force_after_rotation": 3.781465648219285e-14,
+  "rotation_changes_stress": 4.188338751702988e-16,
+  "small_strain_vs_linear": 2.6918501313228018e-06,
+  "pull_stress_at_1.3_n_per_mm2": 0.004164920844925564,
+  "yeoh_c2_over_mu": 0.5,
+  "ogden_alpha": 5.0
+ },
+ "yeoh": {
+  "stress_vs_numerical": 1.2372679160329683e-11,
+  "tangent_vs_numerical": 3.508415975515021e-11,
+  "mesh_force_vs_numerical": 1.4821483781181653e-10,
+  "mesh_stiffness_vs_numerical": 2.0596075719488566e-10,
+  "stiffness_not_symmetric": 1.6042866237073227e-16,
+  "force_at_rest": 7.919933570420144e-15,
+  "force_after_rotation": 3.781465648219285e-14,
+  "rotation_changes_stress": 5.113513727382226e-16,
+  "small_strain_vs_linear": 2.691846822423767e-06,
+  "pull_stress_at_1.3_n_per_mm2": 0.005902712331890231,
+  "yeoh_c2_over_mu": 0.5,
+  "ogden_alpha": 5.0
+ },
+ "ogden": {
+  "stress_vs_numerical": 1.0341514064890883e-11,
+  "tangent_vs_numerical": 3.212784528491615e-11,
+  "mesh_force_vs_numerical": 9.386103169936269e-11,
+  "mesh_stiffness_vs_numerical": 1.5160756331018772e-10,
+  "stiffness_not_symmetric": 1.7440584087078716e-16,
+  "force_at_rest": 8.028557242891186e-15,
+  "force_after_rotation": 3.4856480900501875e-14,
+  "rotation_changes_stress": 6.7594912882531e-16,
+  "small_strain_vs_linear": 2.357459671475283e-06,
+  "pull_stress_at_1.3_n_per_mm2": 0.005846953485893874,
+  "yeoh_c2_over_mu": 0.5,
+  "ogden_alpha": 5.0
+ }
+}

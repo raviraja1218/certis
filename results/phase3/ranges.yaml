@@ -21,7 +21,7 @@ ood_material:
   tear_strain: [0.12, 0.20]
 ood_model:
   material_law: [yeoh, ogden]
-  law_parameters: null
+  law_parameters: {yeoh_c2_over_mu: 0.5, ogden_alpha: 5.0}
 ood_shape:
   thickness_mm: [10.0, 12.0]
   band_width_mm: null
