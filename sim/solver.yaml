@@ -2,7 +2,7 @@
 status: draft
 gripper_steps: 40
 gripper_steps_fallback: 30
-strain_radius_mm: 4.0
+strain_radius_mm: 6.0
 strain_radius_fallback_mm: 6.0
 newton_max_iterations: 30
 newton_relative_tolerance: 1.0e-8

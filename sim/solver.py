@@ -24,14 +24,16 @@ class Run:
 
 
 class Solver:
-    def __init__(self, body, grip_points, settings=None):
+    def __init__(self, body, grip_points, settings=None, hold=None):
+        """hold: optional [N, 3] mask of fixed directions. The default clamps the edge and the grip."""
         self.body, self.grip = body, np.asarray(grip_points)
         self.settings = settings or config.load(config.SOLVER)
         self.scale = body.material.mu * self.settings["force_scale_area_mm2"]
         fixed = np.zeros(body.points.shape, bool)
         fixed[mesh.clamped(body.points)] = True
         fixed[self.grip] = True
-        self.free = np.flatnonzero(~fixed.ravel())
+        self.fixed = fixed if hold is None else np.asarray(hold, bool)
+        self.free = np.flatnonzero(~self.fixed.ravel())
         number = np.full(body.points.size, -1)
         number[self.free] = np.arange(len(self.free))
         rows, cols = number[body.rows], number[body.cols]
@@ -123,7 +125,7 @@ class Solver:
             if not ok:
                 break
             x = new
-            x[self.grip] = body.points[self.grip] + path[t]
+            x[self.grip] = np.where(self.fixed[self.grip], body.points[self.grip] + path[t], x[self.grip])
             out.x[t], out.converged[t] = x, True
             out.force[t] = body.force(x)[self.grip].sum(0)
         return out
