@@ -1,0 +1,18 @@
+{
+ "folder": "results/phase2",
+ "files": {
+  "results/phase2/material_curves.png": "4d3160fa39d93c32cc11fdf224e969e87a72c929d5363bb4c006cd0f958479eb",
+  "results/phase2/material_tests.json": "b835dd8a7a5dcef6889b3ef1bd8598a2b9f92cf6bdf17c34f5311cdb841a8727",
+  "results/phase2/mesh.npz": "4377b4cffbbe7d8bf3cd5f4487599449464eabe5d39fa91a55dc75bd898b954c",
+  "results/phase2/mesh.png": "11d58a00b4ba6b038b36a6c5c1cd685f2d0d0aecfd9e18b656638aac329d4428",
+  "results/phase2/mesh_check.png": "12f5c6570c93e155791f81b071eb0c2723b72a4e2fcef565989042f3a13cdd65",
+  "results/phase2/sensor_tests.json": "3a0e34d82633892e83787a0c741457a61770ff94fcf8b61b8e3da911ccb6002f",
+  "results/phase2/sensors.png": "d6bdbbf645446e26925052cf7dc2039c6330348f48d6dd8a86edc5747369eed4",
+  "results/phase2/solver_log.csv": "d41afa36a62077bd91ecd7a21e74cc770e3abe0417acc5f3454ae208ac35b80e",
+  "results/phase2/solver_summary.json": "a1ec374829cb6b6a47d529453f9d612fda256344af321e847c8b61c580294993",
+  "results/phase2/stretch_test.png": "4d4f74aa5ee740893214a03db3353cfe76bf7d01391359d37c32687a41894f14",
+  "results/phase2/timing.json": "656f82a084bbfa21fd4c0eb12d3f60f153f069f068ef4e68b0b8368ad9218456",
+  "results/phase2/verification.json": "3da6157baadaf7131f2137c48a787df5fbe10aa89431111577f19c59e4e5f831",
+  "results/phase2/verification.md": "f1ca30dae9b45ad12f9881a7776a1205be409799e47d1253411e209dda2a7654"
+ }
+}
