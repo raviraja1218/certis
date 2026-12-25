@@ -9,3 +9,5 @@ newton_relative_tolerance: 1.0e-8
 line_search_shrink: 0.5
 line_search_max_halvings: 20
 grip_radius_mm: 6.0
+force_scale_area_mm2: 36.0
+step_max_halvings: 3

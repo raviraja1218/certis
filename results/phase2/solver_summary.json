@@ -1,0 +1,8 @@
+{
+ "movements": 50,
+ "converged_fully": 50,
+ "saved_by_halving": 0,
+ "with_problems": 0,
+ "median_step_s": 0.226,
+ "converged_share": 1.0
+}
