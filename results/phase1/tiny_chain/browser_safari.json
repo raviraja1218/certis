@@ -1,0 +1,9 @@
+{
+ "browser": "Safari",
+ "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
+ "drawnWith": "WebGL2",
+ "moving": true,
+ "errors": {
+  "wasm": 4.228446024943603e-7
+ }
+}

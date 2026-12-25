@@ -1,0 +1,11 @@
+{
+ "points": 135,
+ "tetrahedra": 384,
+ "frames": 41,
+ "solver_residual": 3.6845890481661e-14,
+ "rigid_move_force": 7.920860117023337e-16,
+ "largest_move_mm": 4.0,
+ "largest_force_n": 0.008248100932282256,
+ "network_vs_solver": 0.042431781291961665,
+ "pytorch_vs_onnx": 3.246842483438838e-07
+}

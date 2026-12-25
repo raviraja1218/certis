@@ -1,0 +1,10 @@
+{
+ "browser": "Chrome",
+ "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+ "drawnWith": "WebGPU",
+ "moving": true,
+ "errors": {
+  "wasm": 4.228446024943603e-7,
+  "webgpu": 4.228446024943603e-7
+ }
+}
