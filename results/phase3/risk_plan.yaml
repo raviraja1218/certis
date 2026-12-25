@@ -1,0 +1,30 @@
+# Rules for the risk test in step 3.4. Written and committed BEFORE the pilot was run.
+# They were chosen on a separate trial of 100 runs with seeds 900000 to 900099,
+# which belong to no split of the contract and are never used as project data.
+version: 1
+
+runs:
+  train: first 70 pilot runs, in seed order
+  test: last 30 pilot runs, in seed order
+  steps: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]
+  score: one per run, the worst of these steps
+
+models:
+  known_inputs: gripper movement, grip place, thickness, shear modulus and Poisson ratio
+  material_law: neo_hookean for every run, also where the true law is Yeoh or Ogden
+  solve: lowest elastic energy inside the model, with the grip held by a stiff spring
+  linear_shapes: 24
+  neural_extra_shapes: 72
+  neural_layers: [128, 128]
+  neural_seed: 0
+
+signal: largest force error divided by local stiffness, over free points with x <= band width + 6 mm
+true_error: largest error of the averaged strain over all tetrahedra of the attachment band
+correlation: Spearman rank correlation of signal and true error over the 30 test runs, for the neural model
+neural_gain: 1 - median true error of the neural model / median true error of the linear model
+
+also_reported:
+  - correlation for the linear model
+  - correlation with the plain residual over the whole tissue
+  - error of the largest band strain alone
+  - results for Neo-Hookean test runs only
