@@ -1,0 +1,26 @@
+{
+ "folder": "results/phase3",
+ "files": {
+  "results/phase3/decision.md": "e6fad2614a746df24b84da3977365c5605845cfba401b7db416f534ca2b19772",
+  "results/phase3/first_look/checks.json": "3e57ce2d4d7ad66ea6dcfef5a2a5390f63425cf4e46995cfc258604f05929aad",
+  "results/phase3/first_look/notes.md": "1d0e8077eaae8046918358ab387c43e3a7ca7ce971a0e06d8ab807585329860f",
+  "results/phase3/first_look/seed_2000.gif": "eaaccda4645aa792a1a6b2312e866f184b99321d8574ee2a993d02d60e61d737",
+  "results/phase3/first_look/seed_2000.png": "bf62f61e43340ee9698c36be05a74eaaa881d129178816c8cdb0e88e83dcf535",
+  "results/phase3/first_look/seed_2001.gif": "d90a9c712bf905a1f1c231c0b0c66ee8092a03ed569e06ef6f354c16563f2604",
+  "results/phase3/first_look/seed_2001.png": "589d384f97c7ba5040e5df6cc73f623dc1005f7959861e6f8d6617b5d6eea061",
+  "results/phase3/first_look/seed_2002.gif": "911c55fb23e9d942046db11469ff797d3f425cf8f83da055f68db57f8c1f2965",
+  "results/phase3/first_look/seed_2002.png": "54c4f2af6a36b648bd7513155b19f7641c9a756db82f7db8f136630e6a44bb38",
+  "results/phase3/first_look/seed_2003.gif": "3ef7c24af53cd9c9763140cba7413cc5020c96a58032fac06ae89aeb82aa13a9",
+  "results/phase3/first_look/seed_2003.png": "dc0a4e31e25d47323744e9155f2fb295c26a674635c9fec35372f401f6b1c05e",
+  "results/phase3/first_look/seed_2004.gif": "11416ac61e5d7b9447917943b53c01f03e8154ad72b026df93fd63510fc27ec3",
+  "results/phase3/first_look/seed_2004.png": "e04ba9d28e63c7fdb56c7300c270c433df3dfaa4000af8bb914374cbf81ad608",
+  "results/phase3/pilot_spread.png": "df5277a217bb70f32d381aadff0fe635376ee9272b13a92dfb47fe19ff71d786",
+  "results/phase3/pilot_stats.json": "804276594fd102140e7c9416c8d77969d31477a47a61fce783e67aef3b170524",
+  "results/phase3/pilot_tears.png": "57a78c1884793f303bbf8dafc63b4d9708708a63bd06e6767fcb5cfc7fc8a35b",
+  "results/phase3/ranges.yaml": "60476060487978897d01e424ff8df9d4952847427bad33434b451afa5b46a79f",
+  "results/phase3/risk_plan.yaml": "b98f761114c899e12ecdd54d8ef68c87c218c8456f20240a2cf0d5c32f28f6c2",
+  "results/phase3/risk_test.json": "fe110bf088690b82f317c66cc67a05b5b0cfb2438becc4e812b9be35f9aa6300",
+  "results/phase3/risk_test.png": "86eba05847ea0759a4d2cc0d97b628be13105e91ccb98533c9d05fba9b3c27d5",
+  "results/phase3/seed_check.json": "28b5b54cc30ef9eac31e440427371b4c34517a21e190365797f7bf7071ee1dc3"
+ }
+}
