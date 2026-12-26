@@ -1,0 +1,21 @@
+# How Phase 6 measures its results. Every part is committed BEFORE its step is run.
+version: 1
+data:
+  step_6_1: val                 # the calibration, test and out-of-range sets stay closed in this step
+steps: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]
+
+step_6_1:
+  residual: >-
+    Largest leftover force on any free point, divided by the force scale of the solver
+    (shear modulus x 36 mm2). This is the number that the solver uses to decide that it is finished.
+  near_band: >-
+    Largest leftover force divided by the local stiffness, in mm, over free points with
+    x <= band width + 6 mm. This is the signal of step 3.4, unchanged.
+  comparison: >-
+    The new code is compared with the number that the solver itself returns when it is stopped after
+    0, 1 or 2 Newton rounds, and on shapes predicted by the frozen model. Relative difference as in the
+    contract. Target: residual_match. For residuals up to 1e-6, almost finished shapes, rounding errors
+    of about 1e-14 decide the relative difference, so there the plain difference is used.
+  also_reported: >-
+    Rank correlation of both signals with the true strain error on the 100 validation runs, one score per
+    run, the worst step. Time per check. These have no target in this step.
