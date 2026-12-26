@@ -14,6 +14,7 @@
   <header class="top">
     <h1>CERTIS</h1>
     <p>A robot gripper lifts soft tissue. The aim: know before it tears.</p>
+    <nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#next">In progress</a></nav>
   </header>
 
   <main class="bench">
@@ -72,6 +73,7 @@
   <section class="about" aria-label="About this run">
     <dl id="tissue"></dl>
     <p id="why"></p>
+    <p>The colored band next to the clamp is where tearing is checked. A tear is recorded when the averaged strain there passes the tissue's limit. The simulator does not split the tissue, so a torn run keeps stretching.</p>
     <details>
       <summary>All numbers of this run</summary>
       <div class="scroll">
@@ -83,8 +85,71 @@
     </details>
   </section>
 
+  <section class="study" id="method" data-checked>
+    <h2>How CERTIS is meant to work</h2>
+    <p class="lead">Exact physics solvers predict soft tissue well, but slowly. Neural networks are fast, but they can be wrong without any warning. CERTIS aims for a fast prediction that also says how far it can be trusted.</p>
+    <ol class="steps">
+      <li><h3>Predict</h3><p>A small model predicts how the tissue deforms. It combines the main shapes seen in solver runs with corrections from a neural network.</p><p class="state">Tested in a pilot</p></li>
+      <li><h3>Check</h3><p>The prediction must obey the laws of elasticity. If the forces inside the tissue do not balance, something is wrong. The force felt by the gripper gives a second check.</p><p class="state">Force balance tested in a pilot, gripper check still open</p></li>
+      <li><h3>Add a margin</h3><p>The check becomes a safety margin: how much larger the real strain could be. It is set on separate runs, so that it should hold in about {{hold}} of similar new runs.</p><p class="state">Not built yet</p></li>
+      <li><h3>Act</h3><p>A controller slows down, changes its grip, asks the exact solver or stops before strain plus margin reaches the tear limit.</p><p class="state">Not built yet</p></li>
+    </ol>
+  </section>
+
+  <section class="study" id="results" data-checked>
+    <h2>What has been tested so far</h2>
+    <p class="lead">The exact solver works and was checked. On a pilot of {{runs}} simulated lifts, the physics check followed the true error of the fast model, but only moderately. All targets were written down before the results were known.</p>
+    <div class="pair">
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Question</th><th>Target</th><th>Result</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>Solver error against an exact stretching formula</td><td>at most {{stretch_target}}</td><td>{{stretch}}</td><td>{{stretch_verdict}}</td></tr>
+            <tr><td>Strain change on a finer mesh, median case</td><td>below {{mesh_target}}</td><td>{{mesh}}</td><td>{{mesh_verdict}}, after averaging over&nbsp;{{radius}}</td></tr>
+            <tr><td>Solver time for one gripper step</td><td>below {{step_target}}</td><td>{{step}}</td><td>{{step_verdict}}</td></tr>
+            <tr><td>Pilot lifts that tear</td><td>{{tear_low}} to {{tear_high}}</td><td>{{torn}} of {{runs}}</td><td>{{tear_verdict}}</td></tr>
+            <tr><td>Strain error with the neural correction, compared with shapes alone</td><td>at least {{gain_target}} lower</td><td>{{gain}} lower</td><td>{{gain_verdict}}</td></tr>
+            <tr><td>Does the check follow the true error? Rank correlation</td><td>at least {{follow_target}}</td><td>{{follow}}</td><td>{{follow_verdict}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="evidence">
+        <div id="scatter"></div>
+        <figcaption>
+          <p class="keys"><span class="key known"></span>assumed material law <span class="key other"></span>different material law</p>
+          <p>Each dot is one of the {{test_pilot}} test lifts, predicted by the average of {{networks}} networks. Farther right, the forces balance less well. Higher up, the strain prediction is more wrong. Rank correlation {{follow_average}}.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p>The last result is borderline because it depends on how the network happens to train: {{networks}} trainings gave correlations from {{follow_low}} to {{follow_high}}. Averaging them lowers the strain error to {{gain_average}} below shapes alone. Adding how much the networks disagree raises the correlation to {{follow_both}}. Both numbers come from the same {{test_pilot}} test lifts, so they guide the design but do not prove it.</p>
+  </section>
+
+  <section class="study" id="limits" data-checked>
+    <h2>Limits</h2>
+    <ul>
+      <li>The main claim is not tested yet. No controller exists, so nothing here shows that CERTIS prevents tears.</li>
+      <li>Everything is simulated. No robot and no real tissue were used, and the tissue values were chosen, not measured.</li>
+      <li>Only the band next to the clamp can tear. Strain near the gripper is often higher and is not checked for tears.</li>
+      <li>The pilot is small. The fast model learned from {{train_pilot}} lifts, and only {{other_law}} of all {{runs}} used a different material law.</li>
+      <li>Strain still depends a little on the mesh. The worst case changed by {{mesh_worst}} on a finer one.</li>
+      <li>The gripper force may be a weak way to notice a wrong material law. An early trial pointed that way.</li>
+      <li>On the test laptop, Safari drew {{safari}} frames per second. The target was {{frames_target}}.</li>
+    </ul>
+  </section>
+
+  <section class="study" id="next" data-checked>
+    <h2>In progress</h2>
+    <ul>
+      <li>Full dataset: {{train}} lifts for training, {{cal}} for setting the margin, {{test}} for testing and {{outside}} with unfamiliar tissue, material laws, shapes or noise.</li>
+      <li>Final fast model, at least {{faster}} times faster than the solver.</li>
+      <li>Safety margin, tested on lifts that the model has never seen.</li>
+      <li>Controller, compared with simpler safety methods. The target is at least {{fewer_tears}} fewer tears for at most {{extra_time}} more time.</li>
+      <li>A live version of this page, where visitors can change the lift and check their own data.</li>
+    </ul>
+    <p>These are targets, not results. If one is missed, this page will say so.</p>
+  </section>
+
   <footer class="foot">
-    <p>The colored band next to the clamp is where tearing is checked. A tear is recorded when the averaged strain there passes the tissue's limit. The simulator does not split the tissue, so a torn run keeps stretching.</p>
     <p>Simulation only. Not a medical device. Not for clinical use.</p>
   </footer>
 </body>

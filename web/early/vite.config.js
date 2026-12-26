@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { appendFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const here = import.meta.dirname;
@@ -21,8 +21,23 @@ function saveCheck(server) {
   });
 }
 
+// Every {{name}} in index.html is replaced by a number from results.json, made by export/early_results.py.
+const numbers = {
+  name: 'numbers',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      const { text } = JSON.parse(readFileSync(resolve(here, 'results.json'), 'utf8'));
+      return html.replace(/\{\{(\w+)\}\}/g, (all, name) => {
+        if (!(name in text)) throw new Error(`No result with the name ${name}`);
+        return text[name];
+      });
+    },
+  },
+};
+
 export default defineConfig({
   base: './',
   build: { chunkSizeWarningLimit: 800 },
-  plugins: [{ name: 'save-check', configureServer: saveCheck, configurePreviewServer: saveCheck }],
+  plugins: [numbers, { name: 'save-check', configureServer: saveCheck, configurePreviewServer: saveCheck }],
 });

@@ -1,0 +1,199 @@
+{
+ "text": {
+  "points": "1,200",
+  "tetrahedra": "4,320",
+  "stretch_target": "2%",
+  "stretch": "0.000002%",
+  "stretch_verdict": "Met",
+  "mesh_target": "5%",
+  "mesh": "4.9%",
+  "mesh_worst": "6.8%",
+  "mesh_verdict": "Met",
+  "radius": "6 mm",
+  "step_target": "0.5 s",
+  "step": "0.24 s",
+  "step_verdict": "Met",
+  "runs": "100",
+  "torn": "33",
+  "tear_low": "10%",
+  "tear_high": "40%",
+  "tear_verdict": "Met",
+  "other_law": "16",
+  "gain_target": "10%",
+  "gain": "26%",
+  "gain_verdict": "Met",
+  "follow_target": "0.50",
+  "follow": "0.58",
+  "follow_verdict": "Borderline",
+  "follow_low": "0.45",
+  "follow_high": "0.78",
+  "networks": "5",
+  "gain_average": "47%",
+  "follow_average": "0.56",
+  "follow_both": "0.67",
+  "train_pilot": "70",
+  "test_pilot": "30",
+  "hold": "90%",
+  "train": "1,000",
+  "cal": "200",
+  "test": "200",
+  "outside": "400",
+  "faster": "10",
+  "fewer_tears": "50%",
+  "extra_time": "20%",
+  "safari": "59",
+  "frames_target": "60"
+ },
+ "dots": [
+  [
+   0.11619,
+   0.06102,
+   true
+  ],
+  [
+   0.01767,
+   0.00687,
+   true
+  ],
+  [
+   0.03258,
+   0.01901,
+   true
+  ],
+  [
+   0.06368,
+   0.07935,
+   false
+  ],
+  [
+   0.03563,
+   0.0053,
+   true
+  ],
+  [
+   0.03991,
+   0.0147,
+   true
+  ],
+  [
+   0.0483,
+   0.00833,
+   true
+  ],
+  [
+   0.03035,
+   0.01706,
+   false
+  ],
+  [
+   0.09937,
+   0.03466,
+   true
+  ],
+  [
+   0.02516,
+   0.01389,
+   false
+  ],
+  [
+   0.05977,
+   0.01388,
+   true
+  ],
+  [
+   0.07006,
+   0.02557,
+   true
+  ],
+  [
+   0.02379,
+   0.00589,
+   true
+  ],
+  [
+   0.04215,
+   0.014,
+   true
+  ],
+  [
+   0.04459,
+   0.023,
+   true
+  ],
+  [
+   0.05903,
+   0.03122,
+   true
+  ],
+  [
+   0.01802,
+   0.01236,
+   true
+  ],
+  [
+   0.06714,
+   0.02215,
+   false
+  ],
+  [
+   0.05219,
+   0.01197,
+   true
+  ],
+  [
+   0.02297,
+   0.01626,
+   true
+  ],
+  [
+   0.0769,
+   0.01109,
+   true
+  ],
+  [
+   0.02555,
+   0.01024,
+   true
+  ],
+  [
+   0.07133,
+   0.04734,
+   false
+  ],
+  [
+   0.03011,
+   0.01045,
+   true
+  ],
+  [
+   0.04862,
+   0.01154,
+   true
+  ],
+  [
+   0.05262,
+   0.02293,
+   true
+  ],
+  [
+   0.05124,
+   0.01253,
+   true
+  ],
+  [
+   0.05432,
+   0.0103,
+   false
+  ],
+  [
+   0.04134,
+   0.04077,
+   true
+  ],
+  [
+   0.09412,
+   0.02493,
+   true
+  ]
+ ]
+}

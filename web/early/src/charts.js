@@ -5,7 +5,7 @@ const RIGHT = 8;
 const TOP = 8;
 const BOTTOM = 20;
 
-function draw(parent, name, attributes, text) {
+export function draw(parent, name, attributes, text) {
   const part = document.createElementNS(NS, name);
   for (const [key, value] of Object.entries(attributes)) part.setAttribute(key, value);
   if (text !== undefined) part.textContent = text;
@@ -97,6 +97,7 @@ export class Chart {
 
   moveTo(step) {
     this.step = step;
+    this.#showTip();
     for (const update of this.done) update(step);
     const x = this.x(step);
     this.cursor.setAttribute('x1', x);
@@ -105,8 +106,12 @@ export class Chart {
     this.spot.setAttribute('cy', this.y(this.run[this.lines.at(-1).key][step]));
   }
 
+  // At the current step the heading already shows the values.
+  #showTip() { this.tip.hidden = (this.hovered ?? this.step) === this.step; }
+
   #hover(step) {
-    this.tip.hidden = step === null;
+    this.hovered = step;
+    this.#showTip();
     this.guide.setAttribute('visibility', step === null ? 'hidden' : 'visible');
     if (step === null) return;
     const x = this.x(step);

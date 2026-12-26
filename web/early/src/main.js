@@ -5,6 +5,7 @@ import { loadIndex, loadRun } from './data.js';
 import { RISK, STRAIN, STRAIN_TOP, cssColor, cssRamp } from './colors.js';
 import { Scene } from './scene.js';
 import { Chart } from './charts.js';
+import { drawScatter } from './scatter.js';
 
 const STEPS_PER_SECOND = 8;
 const $ = (id) => document.getElementById(id);
@@ -200,6 +201,7 @@ try {
   mark('scene_built');
   connect();
   makeCharts();
+  drawScatter($('scatter'));
   setView('risk');
   await chooseRun(index.runs.find((r) => r.title === 'Early tear') ?? index.runs[0]);
   mark('first_run_loaded');
