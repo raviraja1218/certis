@@ -40,3 +40,22 @@ step_6_2:
     wrong_material_auroc. The score force_mismatch must separate the pilot runs with Yeoh or Ogden tissue from
     all validation and pilot runs with Neo-Hookean tissue
   also_reported: 95% bootstrap range, each law alone, the result at every step, and how the signals follow the true error
+
+step_6_3:
+  data: {weights: val, margin: cal}   # the test and out-of-range sets stay closed
+  steps: every gripper step from 1 to 40
+  upper_bound: predicted strain + q x size, for every tetrahedron of the attachment band
+  size: constant + weighted sum of near_band, network_spread, material_spread and noise_spread. No weight is negative
+  weights: >-
+    Fitted on the 100 validation runs, one example per run, the step where the predicted strain is too low
+    by the largest amount. 90% quantile regression, so that size alone would cover about 90% of these examples.
+  score: >-
+    One per run, the worst step: largest (true strain - predicted strain) in the band, divided by size.
+    Only strain that is higher than predicted counts, because only that can tear tissue without a warning.
+  q: the 181st smallest of the 200 scores of the calibration runs. For the 95% bound the 191st smallest
+  force_mismatch: >-
+    Not part of size. On normal tissue it does not follow the strain error (step 6.2). It is the alarm for a
+    wrong material law and is used in step 6.5
+  also_reported: >-
+    A plain margin, the same number for every run and step, calibrated in the same way. The design was chosen on 180
+    trial runs with seeds 900100 to 900299, which belong to no split, and on validation runs
