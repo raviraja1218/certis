@@ -1,0 +1,25 @@
+{
+ "passed": true,
+ "final_model": "fast model, average of 3 networks",
+ "differences": {
+  "extra shapes": 9.813577848272864e-06,
+  "slope": 6.773128337554423e-07,
+  "start": 3.0826576982001893e-06,
+  "estimate": 1.3330095498531591e-05,
+  "whole model: shape": 0.00010997278026992803,
+  "whole model: band strain": 0.0001113343424737642
+ },
+ "runs": 20,
+ "code_sha256": {
+  "reduced.py": "b2f0591146f41590770ba4c6d0457ea63eee7af26ccdb8e46ea031b555a12ef8",
+  "base.py": "a431e7dea68b0ee403fa7cac72654d777e943990cba7fc5ecf8ea1d72e4dd706",
+  "correction.py": "7dcdfd27ab39f304c07fb6968fe1850ffff949cdf93e603b52b80d27ccadec88",
+  "fast.py": "cc50c3ae67bf7d67ba30de414165a2523bdd4a8715d11f84f9573a1edc704a96",
+  "encoder.py": "eb4dcec017c874dd315155faf2b849d5e7a3ce1ab1a99d68f885adff11b8ea3e"
+ },
+ "sizes_kb": {
+  "correction": 534,
+  "start": 77,
+  "encoder": 1447
+ }
+}

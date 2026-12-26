@@ -1,0 +1,16 @@
+{
+ "folder": "results/phase5",
+ "files": {
+  "results/phase5/base.json": "006f1eb21f8e875cbeb1f290e9e286659e65dc7c3f03ba132b522631451c6a55",
+  "results/phase5/base_error.png": "0d4d7213606a03e455e92632033a32bb0acef0b8a2ea0a2a505a0b0e961d8ad9",
+  "results/phase5/correction.json": "a098fed68662b8d4ce4c4c9d044ef7d92fd8ff5a5da03987e782f5ed110226aa",
+  "results/phase5/correction.png": "d988e25303d0da95e2c1900f97542a1e396dbba3c4cd6426ad29192395f19175",
+  "results/phase5/encoder.json": "50d93feb69b803c9020fccd5e9075e399760fed7e36977e01aa5c31337d1def5",
+  "results/phase5/encoder.png": "a3d82f1371c2c586590eb9bd91620f2ed04457dddcfca145f6e08e3a0576d943",
+  "results/phase5/freeze.json": "ff72d97c60774c9747468fc929cf1a3fbc4bdbbc02630cd539246534cb55fd5c",
+  "results/phase5/plan.yaml": "1d9e2e9920ff8c3862533966bfa38e9a9143add0bd66255c5ba89ae84068352f",
+  "results/phase5/speed.json": "022180ac7866c4ce52ca4dd9defb64f235aca9e106898fcef23745857c6dc13e",
+  "results/phase5/speed.png": "4824e72fb717b486abc90adae215209736d98ac8998a660225995067cc6c62f5",
+  "results/phase5/test_log.txt": "592e15144ed92a958bb50951e8fdc4278088a7435cc29c4faff3c8e97be29b20"
+ }
+}

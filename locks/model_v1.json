@@ -1,0 +1,18 @@
+{
+ "folder": "model/v1",
+ "files": {
+  "model/v1/basis.npz": "12cb6cdcf8c4da441f86d06d54530f1d43538f8b106858d793a2c641b3f65de5",
+  "model/v1/correction.onnx": "14560b9e575c25133bbbc68b28ea8f5c369a2ab59f98332797af60dce0a4f786",
+  "model/v1/correction.pt": "d7563a4da82ff93450a0d82a807815eabb82af1b86a38e9b30064e9de9bca160",
+  "model/v1/elements.npz": "8a8dbe07a026ceeac2771c26b504e126df7f9f40ccfbd6d4db79460e30e18af8",
+  "model/v1/encoder.onnx": "69af8df88509713364d1185840b268662b362220e55e78cb9778ff2a091c35e3",
+  "model/v1/encoder_1.pt": "ac7364bd39bcf950a931d938314047b0c65e8f2e8d48e5b2e95f9f7cf3c31e61",
+  "model/v1/encoder_2.pt": "55eea4639506d67b06e00edbcec720c9719fa04096bcb88eb119db56e90eb072",
+  "model/v1/encoder_3.pt": "4110ba3cd5f1d58d036bca3c15dee08b61c6e888d1d0100007ec974606f8a93d",
+  "model/v1/encoder_4.pt": "a039d72b806a11e7022f3c34aea2537acf39471359b69127dd71255fc2b78b21",
+  "model/v1/encoder_5.pt": "9f16df5374520c1ef7c4dfff22dd0e0d45d3c0364b2af796cd15a1301057774a",
+  "model/v1/model_card.md": "aaa76495559addacf915a6f95a569ff7cb6e6250faded260b652d6d755eae3f0",
+  "model/v1/start.onnx": "1430edb42c024e8aaa0464c9f8a16a4e1112a99e4a40dd2993beebf547954211",
+  "model/v1/stepper.pt": "40400836bfa988a93d7b85609cc47c7f25610b31925c676ca76381d9cea2a5ed"
+ }
+}
