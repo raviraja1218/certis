@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive replays of a simulated robot gripper lifting soft tissue, with strain and tear limit.">
+  <title>CERTIS: when does soft tissue tear?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1116'/><path d='M5 23c8 0 10-13 22-13' stroke='%232dd4bf' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="preload" href="/data/runs.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/run_10043.bin" as="fetch" crossorigin>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>CERTIS</h1>
+    <p>A robot gripper lifts soft tissue. The aim: know before it tears.</p>
+  </header>
+
+  <main class="bench">
+    <section class="stage" aria-label="3D replay">
+      <canvas id="view" tabindex="0" aria-label="Moving 3D tissue. Drag to rotate, scroll to zoom."></canvas>
+      <div class="status">
+        <p class="verdict" id="verdict" role="status"></p>
+        <p class="badge">Precomputed <span>by the physics solver, not live</span></p>
+      </div>
+      <div class="legend">
+        <div class="switch" role="group" aria-label="Colors">
+          <button type="button" id="show-risk" aria-pressed="true">Tear risk</button>
+          <button type="button" id="show-strain" aria-pressed="false">Strain</button>
+        </div>
+        <div class="scale" id="scale"></div>
+        <div class="ticks" id="ticks"></div>
+        <p id="scale-note"></p>
+      </div>
+      <button type="button" class="reset" id="reset">Reset view</button>
+    </section>
+
+    <section class="player" aria-label="Player">
+      <button type="button" class="play" id="play">Play</button>
+      <button type="button" id="back" aria-label="One step back">&#8722;1</button>
+      <button type="button" id="next" aria-label="One step forward">+1</button>
+      <div class="track">
+        <canvas id="ribbon" aria-hidden="true"></canvas>
+        <input type="range" id="step" min="0" value="0" step="1" aria-label="Gripper step">
+        <span class="tear-mark" id="tear-mark" hidden>tear</span>
+      </div>
+      <output class="count" id="count" for="step"></output>
+    </section>
+
+    <aside class="side">
+      <h2>Choose a run</h2>
+      <div class="runs" id="runs" role="group" aria-label="Runs"></div>
+      <h2>At this step</h2>
+      <dl class="now">
+        <div><dt>Largest strain in the band</dt><dd id="strain"></dd></div>
+        <div><dt>Tear limit of this tissue</dt><dd id="limit"></dd></div>
+        <div><dt>Share of the limit</dt><dd id="share"></dd></div>
+        <div><dt>Gripper force</dt><dd id="force"></dd></div>
+      </dl>
+      <h2>This tissue</h2>
+      <dl class="now" id="tissue"></dl>
+      <p class="why" id="why"></p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>The colored band next to the clamp is where tearing is checked. A tear is recorded when the averaged strain there passes the tissue's limit. The simulator does not split the tissue, so a torn run keeps stretching.</p>
+    <p>Simulation only. Not a medical device. Not for clinical use.</p>
+  </footer>
+</body>
+</html>

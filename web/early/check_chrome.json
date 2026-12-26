@@ -1,0 +1,45 @@
+{
+ "browser": "Chrome",
+ "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+ "first_view_s": 0.445,
+ "first_opening": {
+  "code_ready": 0.282,
+  "run_list_loaded": 0.291,
+  "scene_built": 0.359,
+  "first_run_loaded": 0.391,
+  "first_view": 0.445
+ },
+ "later_views_s": [
+  0.117,
+  0.079,
+  0.082,
+  0.082
+ ],
+ "median_frame_ms": 16.69999999999709,
+ "p95_frame_ms": 17.69999999999709,
+ "frames_per_second": 60,
+ "seconds_measured": 30,
+ "each_5_s": [
+  60,
+  60,
+  60,
+  60,
+  60,
+  60
+ ],
+ "page_work_ms": {
+  "median": 1.5,
+  "longest": 8.600000023841858
+ },
+ "slow_frames": 1,
+ "longest_frames": [
+  "at 3.8 s: 33 ms, page work 0.3 ms"
+ ],
+ "without_motion": {
+  "frames_per_second": 60,
+  "slow_frames": 0
+ },
+ "grip_error_mm": 0.005000743865970492,
+ "clamp_movement_mm": 0,
+ "triangles": 6344
+}
