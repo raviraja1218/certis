@@ -59,3 +59,17 @@ step_6_3:
   also_reported: >-
     A plain margin, the same number for every run and step, calibrated in the same way. The design was chosen on 180
     trial runs with seeds 900100 to 900299, which belong to no split, and on validation runs
+
+step_6_4:
+  data: test                    # opened once, after this text, the code and the margin were committed
+  covered: >-
+    A run is covered if at all 40 steps the true strain in every tetrahedron of the attachment band is at most
+    the predicted strain plus the margin. The margin is the frozen one of step 6.3, with q for the 90% bound.
+  target: coverage, the share of the 200 test runs that are covered
+  if_missed: as in the contract. First look for a code error. If there is none, keep the result and use the 95% bound in Phase 7
+  also_reported:
+    - 95% range of the coverage (Wilson), coverage of the 95% bound and of the plain margin
+    - >-
+      Tears: alarm if the highest predicted strain plus the margin is above the tear limit of the run. In time means
+      not later than the step of the true tear. A false alarm is an alarm in a run that never tears
+    - the errors of Phase 5, measured in the same way, because the validation runs were also used for choices there
