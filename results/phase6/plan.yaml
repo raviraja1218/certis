@@ -19,3 +19,24 @@ step_6_1:
   also_reported: >-
     Rank correlation of both signals with the true strain error on the 100 validation runs, one score per
     run, the worst step. Time per check. These have no target in this step.
+
+step_6_2:
+  data: [val, pilot_v1]         # as in the contract. The definitions below were chosen on 80 trial runs with the
+                                # seeds 900100 to 900179, which belong to no split, and on validation runs
+  what_the_robot_knows: >-
+    Gripper movement, thickness, band width, grip place, noisy force and noisy camera points up to now.
+    Shear modulus, Poisson ratio and material law are not given. The first two are estimated by the five
+    networks of step 5.4 at every gripper step. From here on, every prediction of Phase 6 is made this way.
+  signals:
+    near_band: leftover force divided by local stiffness near the band, from step 6.1
+    network_spread: largest standard deviation of the band strain between the three correction networks
+    material_spread: change of the band strain when the Poisson ratio moves by the disagreement of the five networks
+    noise_spread: the same for the sensor noise part of the uncertainty of the five networks
+    force_mismatch: >-
+      Measured minus predicted gripper force, both averaged over the last 4 steps, divided by
+      sqrt(3 x 0.02^2 / number of steps + (0.03 x measured force)^2). About 1 is normal
+  score: one per run, the worst of the steps above
+  target: >-
+    wrong_material_auroc. The score force_mismatch must separate the pilot runs with Yeoh or Ogden tissue from
+    all validation and pilot runs with Neo-Hookean tissue
+  also_reported: 95% bootstrap range, each law alone, the result at every step, and how the signals follow the true error
