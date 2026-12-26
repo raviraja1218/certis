@@ -50,18 +50,38 @@
     <aside class="side">
       <h2>Choose a run</h2>
       <div class="runs" id="runs" role="group" aria-label="Runs"></div>
-      <h2>At this step</h2>
-      <dl class="now">
-        <div><dt>Largest strain in the band</dt><dd id="strain"></dd></div>
-        <div><dt>Tear limit of this tissue</dt><dd id="limit"></dd></div>
-        <div><dt>Share of the limit</dt><dd id="share"></dd></div>
-        <div><dt>Gripper force</dt><dd id="force"></dd></div>
-      </dl>
-      <h2>This tissue</h2>
-      <dl class="now" id="tissue"></dl>
-      <p class="why" id="why"></p>
+      <div class="charts" id="charts">
+        <figure>
+          <figcaption>
+            <h2>Largest strain in the band</h2>
+            <p><b id="strain"></b>, <span id="share"></span> of limit</p>
+          </figcaption>
+          <div class="plot" id="strain-plot"></div>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2>Gripper force</h2>
+            <p><span class="key-line"></span>true <b id="force"></b> N <span class="key-dot"></span>sensor <b id="sensor"></b> N</p>
+          </figcaption>
+          <div class="plot" id="force-plot"></div>
+        </figure>
+      </div>
     </aside>
   </main>
+
+  <section class="about" aria-label="About this run">
+    <dl id="tissue"></dl>
+    <p id="why"></p>
+    <details>
+      <summary>All numbers of this run</summary>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Step</th><th>Largest strain in the band</th><th>Share of limit</th><th>True force, N</th><th>Sensor force, N</th></tr></thead>
+          <tbody id="numbers"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
 
   <footer class="foot">
     <p>The colored band next to the clamp is where tearing is checked. A tear is recorded when the averaged strain there passes the tissue's limit. The simulator does not split the tissue, so a torn run keeps stretching.</p>

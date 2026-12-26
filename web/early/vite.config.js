@@ -12,7 +12,8 @@ function saveCheck(server) {
     req.on('end', () => {
       const report = JSON.parse(body);
       const name = { Chrome: 'chrome', Safari: 'safari' }[report.browser] ?? 'other';
-      writeFileSync(resolve(here, `check_${name}.json`), JSON.stringify(report, null, 1));
+      const kind = report.kind === 'charts' ? 'charts_' : '';
+      writeFileSync(resolve(here, `check_${kind}${name}.json`), JSON.stringify(report, null, 1));
       // Every measurement stays in the log, also the failed ones.
       appendFileSync(resolve(here, 'check_log.jsonl'), `${JSON.stringify({ when: new Date().toISOString(), ...report })}\n`);
       res.end('saved');

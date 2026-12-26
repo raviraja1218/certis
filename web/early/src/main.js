@@ -4,12 +4,14 @@ import './style.css';
 import { loadIndex, loadRun } from './data.js';
 import { RISK, STRAIN, STRAIN_TOP, cssColor, cssRamp } from './colors.js';
 import { Scene } from './scene.js';
+import { Chart } from './charts.js';
 
 const STEPS_PER_SECOND = 8;
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { time: 0, playing: false, run: null };
 let scene;
+let charts;
 let index;
 let dirty = true;
 let shown = -1;
@@ -30,8 +32,9 @@ function showNumbers() {
   $('count').textContent = `Step ${step} of ${run.steps - 1}`;
   $('strain').textContent = run.band_strain[step].toFixed(3);
   $('share').textContent = `${Math.round(100 * run.band_strain[step] / run.tear_limit)}%`;
-  $('limit').textContent = run.tear_limit.toFixed(3);
-  $('force').textContent = `${run.force_n[step].toFixed(2)} N`;
+  $('force').textContent = run.force_n[step].toFixed(2);
+  $('sensor').textContent = run.sensor_n[step].toFixed(2);
+  for (const chart of Object.values(charts)) chart.moveTo(step);
   const [kind, words] = verdictOf(run, step);
   if ($('verdict').textContent !== words) $('verdict').textContent = words;
   $('verdict').dataset.kind = kind;
@@ -74,14 +77,40 @@ function fillList(list, pairs) {
   }));
 }
 
+function fillTable(run) {
+  $('numbers').replaceChildren(...run.band_strain.map((strain, t) => {
+    const row = document.createElement('tr');
+    const values = [t, strain.toFixed(3), `${Math.round(100 * strain / run.tear_limit)}%`, run.force_n[t].toFixed(2), run.sensor_n[t].toFixed(2)];
+    row.append(...values.map((value) => Object.assign(document.createElement('td'), { textContent: value })));
+    if (t === run.tear_step) row.className = 'torn';
+    return row;
+  }));
+}
+
+function makeCharts() {
+  const onpick = (step) => { setPlaying(false); setTime(step); };
+  charts = {
+    strain: new Chart($('strain-plot'), {
+      top: 0.5, ticks: [0, 0.25, 0.5], limit: 'tear_limit', digits: 3, unit: '', onpick,
+      lines: [{ key: 'band_strain', name: 'strain', kind: 'line' }],
+    }),
+    force: new Chart($('force-plot'), {
+      top: 1.8, ticks: [0, 0.5, 1, 1.5], digits: 2, unit: ' N', onpick,
+      lines: [{ key: 'sensor_n', name: 'sensor', kind: 'dots' }, { key: 'force_n', name: 'true', kind: 'line' }],
+    }),
+  };
+}
+
 async function chooseRun(run) {
   const data = await loadRun(index, run);
   state.run = run;
   shown = -1;
   scene.setRun(run, data);
   $('step').max = run.steps - 1;
+  for (const chart of Object.values(charts)) chart.setRun(run);
+  fillTable(run);
   fillList($('tissue'), [
-    ['Material law', run.law], ['Shear modulus', `${run.shear_kpa.toFixed(1)} kPa`],
+    ['Tear limit', `strain ${run.tear_limit.toFixed(3)}`], ['Material law', run.law], ['Shear modulus', `${run.shear_kpa.toFixed(1)} kPa`],
     ['Thickness', `${run.thickness_mm.toFixed(1)} mm`], ['Attachment band', `${run.band_width_mm.toFixed(1)} mm`],
   ]);
   $('why').textContent = `Seed ${run.seed} of the 100-run pilot. Picked by a fixed rule: ${run.rule}.`;
@@ -170,6 +199,7 @@ try {
   scene = new Scene($('view'), index.faces);
   mark('scene_built');
   connect();
+  makeCharts();
   setView('risk');
   await chooseRun(index.runs.find((r) => r.title === 'Early tear') ?? index.runs[0]);
   mark('first_run_loaded');
@@ -179,6 +209,9 @@ try {
     mark('first_view');
     setPlaying(!calm);
     for (const run of index.runs) loadRun(index, run).catch(() => {});
+    if (new URLSearchParams(location.search).has('charts')) {
+      import('./check_charts.js').then(({ checkCharts }) => checkCharts({ index, charts, scene, setPlaying, setTime, chooseRun }));
+    }
     if (new URLSearchParams(location.search).has('check')) {
       import('./check.js').then(({ check }) => check({ index, state, scene, watchers, marks, setPlaying, setTime, chooseRun }));
     }
