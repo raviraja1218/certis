@@ -1,0 +1,8 @@
+{
+ "folder": "data/v1_list",
+ "files": {
+  "data/v1_list/manifest.csv": "b54758f70393980214ad3388698f2b6f2a575369228c251b40948d58765587ea",
+  "data/v1_list/manifest.png": "724c393577bb0f8e217dc6db3bf3839f61b0efaafa23720397827db11c26f90e",
+  "data/v1_list/plan.json": "ef6e7213b29e08b1e519fd6e2f0356ac2df2c0eed2cbc6b19e40c317a705f9d1"
+ }
+}

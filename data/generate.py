@@ -9,6 +9,7 @@ from multiprocessing import get_context
 
 import numpy as np
 
+from data import manifest
 from data.cases import draw, path_of
 from sim.record import check_shapes, record
 from tools import config
@@ -37,6 +38,8 @@ def one_run(job):
     """Make one run, or read its summary if it already exists. A half-written file is never kept."""
     split, seed, folder, solver = job
     case, note, file = draw(split, seed), folder / f"run_{seed}.json", folder / f"run_{seed}.npz"
+    if split in manifest.splits():
+        manifest.expect(case)
     if note.exists():
         old = json.loads(note.read_text())
         if old["solver"] != solver or old["case"] != case:

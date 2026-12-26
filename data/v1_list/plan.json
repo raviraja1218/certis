@@ -1,0 +1,20 @@
+{
+ "planned": 1900,
+ "reserve": 380,
+ "group_size": 50,
+ "problems": {
+  "missing or extra planned runs": 0,
+  "missing or extra reserve runs": 0,
+  "seeds used twice": 0,
+  "seeds shared with pilot, check or control runs": 0,
+  "runs with the same settings": 0,
+  "settings outside their range": 0,
+  "wrong material law": 0,
+  "wrong sensor noise": 0,
+  "out-of-range runs that look normal": 0
+ },
+ "manifest_sha256": "b54758f70393980214ad3388698f2b6f2a575369228c251b40948d58765587ea",
+ "contract_sha256": "b457b03a6e7273026a5d62726765d9d757750ec146c9bf01a53b74bfa7b84801",
+ "ranges_sha256": "60476060487978897d01e424ff8df9d4952847427bad33434b451afa5b46a79f",
+ "solver_lock_sha256": "32dc62a9995868b3d9566a9d248d76530fc2484dbac2d4ae0ef0718fc3f26108"
+}
