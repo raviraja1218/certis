@@ -1,0 +1,18 @@
+# How Phase 5 measures its results. Written and committed BEFORE step 5.1 was run.
+version: 1
+data: {learn: train, choose: val}   # the test, calibration and out-of-range sets are never read in Phase 5
+steps: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]
+known_inputs: gripper movement, grip place, thickness, shear modulus and Poisson ratio
+
+shape_counts: [8, 16, 24, 48]
+main_shapes: 24        # used in the pilot. Changed only by the rule below
+shapes_saved: 150
+
+shape_error: >-
+  For every run: root mean square error over all points at its worst step, divided by the largest movement
+  of any point in that run. The result is the average over the 100 validation runs.
+strain_error: >-
+  For every run: largest error of the averaged strain over the attachment band, at its worst step.
+  The result is the median over the 100 validation runs, as in the pilot.
+choice_of_count: >-
+  Keep 24 if it meets the shape target. If not, take the smallest count that meets it. If none does, take 48.
