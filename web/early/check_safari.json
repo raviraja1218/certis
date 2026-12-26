@@ -1,19 +1,19 @@
 {
  "browser": "Safari",
  "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
- "first_view_s": 0.802,
+ "first_view_s": 0.956,
  "first_opening": {
-  "code_ready": 0.457,
-  "run_list_loaded": 0.492,
-  "scene_built": 0.576,
-  "first_run_loaded": 0.639,
-  "first_view": 0.802
+  "code_ready": 0.532,
+  "run_list_loaded": 0.568,
+  "scene_built": 0.655,
+  "first_run_loaded": 0.786,
+  "first_view": 0.956
  },
  "later_views_s": [
-  0.232,
-  0.17,
-  0.152,
-  0.116
+  0.231,
+  0.185,
+  0.154,
+  0.143
  ],
  "median_frame_ms": 17,
  "p95_frame_ms": 18,
@@ -22,31 +22,31 @@
  "always_visible": true,
  "restarts_because_hidden": 0,
  "each_5_s": [
+  59,
+  58,
+  58,
   60,
-  60,
-  55,
-  60,
-  60,
-  59
+  59,
+  60
  ],
  "page_work_ms": {
-  "median": 1.000000000003638,
-  "longest": 4
+  "median": 1,
+  "longest": 6
  },
- "slow_frames": 12,
+ "slow_frames": 18,
  "longest_frames": [
-  "at 13.2 s: 379 ms, page work 1.0 ms",
-  "at 28.3 s: 64 ms, page work 1.0 ms",
-  "at 10.6 s: 46 ms, page work 3.0 ms",
-  "at 14.9 s: 45 ms, page work 3.0 ms",
-  "at 19.7 s: 38 ms, page work 1.0 ms",
-  "at 12.7 s: 37 ms, page work 2.0 ms",
-  "at 27.3 s: 36 ms, page work 1.0 ms",
-  "at 29.9 s: 35 ms, page work 1.0 ms"
+  "at 12.9 s: 183 ms, page work 1.0 ms",
+  "at 5.2 s: 122 ms, page work 1.0 ms",
+  "at 7.8 s: 99 ms, page work 3.0 ms",
+  "at 20.6 s: 71 ms, page work 2.0 ms",
+  "at 11.5 s: 57 ms, page work 3.0 ms",
+  "at 0.1 s: 53 ms, page work 1.0 ms",
+  "at 23.6 s: 48 ms, page work 1.0 ms",
+  "at 5.1 s: 45 ms, page work 2.0 ms"
  ],
  "without_motion": {
-  "frames_per_second": 58,
-  "slow_frames": 3
+  "frames_per_second": 60,
+  "slow_frames": 1
  },
  "grip_error_mm": 0.005000743865970492,
  "clamp_movement_mm": 0,

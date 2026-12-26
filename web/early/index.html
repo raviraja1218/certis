@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Interactive replays of a simulated robot gripper lifting soft tissue, with strain and tear limit.">
   <title>CERTIS: when does soft tissue tear?</title>
+  <meta name="author" content="Ravi Raja">
+  <meta property="og:title" content="CERTIS: when does soft tissue tear?">
+  <meta property="og:description" content="Interactive replays of a simulated robot gripper lifting soft tissue. Independent project by Ravi Raja.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1116'/><path d='M5 23c8 0 10-13 22-13' stroke='%232dd4bf' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
   <link rel="preload" href="/data/runs.json" as="fetch" crossorigin>
   <link rel="preload" href="/data/run_10043.bin" as="fetch" crossorigin>
@@ -13,8 +16,11 @@
 <body>
   <header class="top">
     <h1>CERTIS</h1>
-    <p>A robot gripper lifts soft tissue. The aim: know before it tears.</p>
-    <nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#next">In progress</a></nav>
+    <div>
+      <p>A robot gripper lifts soft tissue. The aim: know before it tears.</p>
+      <p class="author">Ravi Raja, independent project</p>
+    </div>
+    <nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#next">In progress</a><a href="https://github.com/raviraja1218/certis">Code</a></nav>
   </header>
 
   <main class="bench">
@@ -150,6 +156,7 @@
   </section>
 
   <footer class="foot">
+    <p>Ravi Raja, independent project. The <a href="https://github.com/raviraja1218/certis">code and result files</a> are on GitHub.</p>
     <p>Simulation only. Not a medical device. Not for clinical use.</p>
   </footer>
 </body>

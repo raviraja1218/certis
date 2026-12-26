@@ -86,7 +86,8 @@ export async function check({ index, state, scene, watchers, marks, setPlaying, 
     without_motion: { frames_per_second: speed(still), slow_frames: slow(still).length },
     grip_error_mm: gripError, clamp_movement_mm: clampMove, triangles: scene.renderer.info.render.triangles,
   };
-  await fetch('/save-check', { method: 'POST', body: JSON.stringify(report) });
+  // On the public site there is no server that saves the result, so it is only shown.
+  const saved = await fetch('/save-check', { method: 'POST', body: JSON.stringify(report) }).then((answer) => answer.ok, () => false);
   document.title = 'Check finished';
-  document.getElementById('verdict').textContent = `Check saved: ${report.frames_per_second} frames per second, first view ${report.first_view_s.toFixed(2)} s`;
+  document.getElementById('verdict').textContent = `${saved ? 'Check saved' : 'Check finished'}: ${report.frames_per_second} frames per second, first view ${report.first_view_s.toFixed(2)} s`;
 }

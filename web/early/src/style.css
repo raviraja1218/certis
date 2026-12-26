@@ -20,13 +20,14 @@ button:hover { border-color: var(--soft); }
 .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; padding: 0.9rem 1.5rem; }
 .top h1 { font-size: 1.35rem; font-weight: 750; letter-spacing: 0.01em; }
 .top p { color: var(--soft); }
+.top .author { font-size: 0.9rem; color: var(--text); }
 .top nav { display: flex; gap: 1.25rem; margin-left: auto; font-size: 0.95rem; }
 a { color: var(--text); text-decoration-color: var(--soft); text-underline-offset: 0.25em; }
 a:hover { color: var(--teal); }
 
 .bench {
   display: grid;
-  grid-template: 'stage side' minmax(26rem, calc(100svh - 9.6rem)) 'player side' auto / minmax(0, 1fr) 21rem;
+  grid-template: 'stage side' minmax(26rem, calc(100svh - 11.1rem)) 'player side' auto / minmax(0, 1fr) 21rem;
   border-block: 1px solid var(--line);
 }
 .stage { grid-area: stage; position: relative; overflow: hidden; }
