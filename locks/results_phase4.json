@@ -1,0 +1,12 @@
+{
+ "folder": "results/phase4",
+ "files": {
+  "results/phase4/counts.csv": "8b4abb1a063ab634f8e73774a818cbc3004e25312cd8badf1b273ba5a1768eaa",
+  "results/phase4/data_check.json": "7d4a09eda0363a59c68855070c5fe34cdb7a4418d3c08932719c809bb4ac3025",
+  "results/phase4/data_report.md": "603057caf96170fbf3f6fa89ae6b561b4eb6283acf39bd99aa9da537420cfc1e",
+  "results/phase4/step_4_2.json": "74446d3462aa0c738f8bff33dbfaeb809067a4d49c72c0b3c70a5950afb1f813",
+  "results/phase4/step_4_3.json": "b208d5db453a8b1f50b82af42aef33ec834ee1e001163679c8989b35d6df3a9a",
+  "results/phase4/step_4_4.json": "80236cbedc61898a9778751dfd493735e7cde056dcbc8d8455c4ffa8ef3f613c",
+  "results/phase4/test_log.txt": "f1426d0987540f76291be6bd75088de8df28bdaa54d4896ee0643a5a98ba1606"
+ }
+}
