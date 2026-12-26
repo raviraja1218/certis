@@ -1,0 +1,12 @@
+{
+ "split": "train",
+ "planned": 1000,
+ "finished_of_planned": 1000,
+ "finished_share": 1.0,
+ "usable_runs": 1000,
+ "reserve_used": 0,
+ "helped_by_smaller_steps": 0,
+ "failures": [],
+ "size_gb": 1.338,
+ "solver": "32dc62a9995868b3d9566a9d248d76530fc2484dbac2d4ae0ef0718fc3f26108"
+}
