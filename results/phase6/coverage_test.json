@@ -1,0 +1,65 @@
+{
+ "passed": true,
+ "coverage": {
+  "runs": 185,
+  "of": 200,
+  "share": 0.925,
+  "range_95": [
+   0.8799554020266798,
+   0.9540254929427476
+  ]
+ },
+ "coverage_95_bound": {
+  "runs": 192,
+  "of": 200,
+  "share": 0.96,
+  "range_95": [
+   0.9230670617058012,
+   0.9795946128493436
+  ]
+ },
+ "coverage_plain_margin": {
+  "runs": 181,
+  "of": 200,
+  "share": 0.905,
+  "range_95": [
+   0.8563973488560237,
+   0.9383373863501365
+  ]
+ },
+ "average_margin": {
+  "CERTIS": 0.007195825054182902,
+  "plain": 0.00926287286884242
+ },
+ "average_margin_at_high_strain": {
+  "CERTIS": 0.010033257420064353,
+  "plain": 0.00926287286884242
+ },
+ "largest_excess_strain": 0.004941285600247423,
+ "tears": {
+  "no margin": {
+   "torn_runs": 62,
+   "alarm_in_time": 57,
+   "safe_runs": 138,
+   "false_alarms": 2
+  },
+  "CERTIS": {
+   "torn_runs": 62,
+   "alarm_in_time": 62,
+   "safe_runs": 138,
+   "false_alarms": 11
+  },
+  "plain": {
+   "torn_runs": 62,
+   "alarm_in_time": 62,
+   "safe_runs": 138,
+   "false_alarms": 9
+  }
+ },
+ "model": {
+  "strain_error": 0.00478579994027703,
+  "shape_error": 0.007422529967364338,
+  "stiffness_error": 0.01818940043449402
+ },
+ "opened_at_commit": "863615b"
+}
