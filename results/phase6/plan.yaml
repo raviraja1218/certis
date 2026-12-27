@@ -73,3 +73,25 @@ step_6_4:
       Tears: alarm if the highest predicted strain plus the margin is above the tear limit of the run. In time means
       not later than the step of the true tear. A false alarm is an alarm in a run that never tears
     - the errors of Phase 5, measured in the same way, because the validation runs were also used for choices there
+
+step_6_5:
+  data: [ood_material, ood_model, ood_shape, ood_noise]   # opened once, after this text and the code were committed
+  what_the_robot_knows: >-
+    The same as before. It is not told that the tissue is unusual, that the material law is another one, or
+    that the sensors are noisier than normal.
+  frozen_margin: the margin of step 6.3, unchanged
+  online_margin: >-
+    The frozen margin multiplied by the largest force mismatch of the last 8 gripper steps, and never by less than 1.
+    A mismatch of 1 is what sensor noise and the model itself explain. This rule is a heuristic without a guarantee
+  stop_alarm: >-
+    The robot stops when the force mismatch is above the limit. The limit is the 191st smallest of the 200 calibration
+    runs, using the worst step of each run, so about 5% of normal runs would be stopped without need.
+    For this line a run counts as safe if the online bound held at every step before the stop, or until the end
+  target: ood_coverage, with the online margin, for each of the four sets
+  if_missed: as in the contract. The controller of Phase 7 stops whenever the force mismatch is high
+  also_reported: >-
+    The plain margin, the test runs of step 6.4 with the same online rule, soft and stiff tissue separately, and warnings
+    before a true tear (bound above the tear limit, or stop alarm)
+  design: >-
+    The rule was chosen on 240 trial runs that resemble the four sets and 60 normal ones, with seeds 900100 to 900359,
+    which belong to no split. With them the wrong material law stayed below the target, so a miss there is expected
