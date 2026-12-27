@@ -10,7 +10,9 @@ from tools import config
 
 SITE = config.ROOT / "web" / "early"
 OUT = SITE / "results.json"
-PHASE2, PHASE3 = config.ROOT / "results" / "phase2", config.ROOT / "results" / "phase3"
+PHASE2, PHASE3, PHASE5, PHASE6 = (config.ROOT / "results" / f"phase{n}" for n in (2, 3, 5, 6))
+SETS = {"test": "Normal,|unseen", "ood_material": "Fragile, soft|or stiff", "ood_model": "Another|material law",
+        "ood_shape": "Thick tissue,|narrow band", "ood_noise": "Very noisy|sensors"}
 
 
 def load(path):
@@ -19,6 +21,33 @@ def load(path):
 
 def percent(value, digits=0):
     return f"{100 * value:.{digits}f}%"
+
+
+def tested(target, verdict):
+    """Numbers of the final fast model and of the safety margin, Phases 5 and 6."""
+    speed, fixed, stiff = (load(PHASE5 / f"{name}.json") for name in ("speed", "correction", "encoder"))
+    signals, test, outside = (load(PHASE6 / f"{name}.json") for name in ("signals", "coverage_test", "coverage_ood"))
+    of = lambda tears: f"{tears['alarm_in_time']} of {tears['torn_runs']}"
+    text = {
+        "speedup": f"{speed['speedup']:.1f}", "speed_verdict": verdict("speedup", speed["speedup"]),
+        "correction_target": percent(target("neural_gain")), "correction": percent(fixed["neural_gain"]), "correction_verdict": verdict("neural_gain", fixed["neural_gain"]),
+        "stiffness_target": percent(target("stiffness_error")), "stiffness": percent(stiff["stiffness_error"], 1), "stiffness_verdict": verdict("stiffness_error", stiff["stiffness_error"]),
+        "law_target": f"{target('wrong_material_auroc'):.2f}", "law": f"{signals['auroc']:.2f}", "law_verdict": verdict("wrong_material_auroc", signals["auroc"]),
+        "perfect": "1", "guess": "0.5",
+        "coverage": percent(test["coverage"]["share"], 1), "covered": str(test["coverage"]["runs"]), "coverage_verdict": verdict("coverage", test["coverage"]["share"]),
+        "coverage_low": percent(target("coverage")[0]), "coverage_high": percent(target("coverage")[1]), "ood_target": percent(target("ood_coverage")),
+        "plain_warned": of(test["tears"]["plain"]), "plain_false": str(test["tears"]["plain"]["false_alarms"]), "certis_false": str(test["tears"]["CERTIS"]["false_alarms"]),
+        "outside_each": str(outside["sets"]["ood_model"]["online"]["of"]),
+    }
+    for name in SETS:
+        result = outside["sets"][name]
+        text[f"stopped_{name}"] = percent(result["stopped"]["share"])
+        for key, saved in (("none", "no margin"), ("frozen", "frozen"), ("stop", "online_and_stop")):
+            text[f"warned_{key}_{name}"] = f"{result['warnings'][saved]['in_time']} of {result['warnings'][saved]['torn_runs']}"
+        if name != "test":
+            text[name], text[f"{name}_verdict"] = percent(result["online"]["share"]), verdict("ood_coverage", result["online"]["share"])
+    rows = [{"name": title, **{k: outside["sets"][name][k]["share"] for k in ("plain", "frozen", "online")}} for name, title in SETS.items()]
+    return text, {"target": target("ood_coverage"), "rows": rows}
 
 
 def collect():
@@ -58,10 +87,12 @@ def collect():
         "faster": str(target("speedup")), "fewer_tears": percent(target("tear_reduction")), "extra_time": percent(target("extra_time")),
         "safari": str(speed), "frames_target": str(target("frames_per_second")),
     }
+    text_of_margin, coverage = tested(target, verdict)
+    text |= text_of_margin
     dots = [[round(float(np.float64(r["together"]["signal"])), 5), round(float(r["together"]["error"]), 5), r["law"] == "neo_hookean"]
             for r in five["runs"]]
     assert plan["runs"]["test"].startswith(f"last {len(dots)} ")
-    return {"text": text, "dots": dots}
+    return {"text": text, "dots": dots, "coverage": coverage}
 
 
 def main():
