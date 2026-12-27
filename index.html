@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive replays of a simulated robot gripper lifting soft tissue, with strain and tear limit.">
+  <title>CERTIS: when does soft tissue tear?</title>
+  <meta name="author" content="Ravi Raja">
+  <meta property="og:title" content="CERTIS: when does soft tissue tear?">
+  <meta property="og:description" content="Interactive replays of a simulated robot gripper lifting soft tissue. By Ravi Raja.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1116'/><path d='M5 23c8 0 10-13 22-13' stroke='%232dd4bf' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="preload" href="./data/runs.json" as="fetch" crossorigin>
+  <link rel="preload" href="./data/run_10043.bin" as="fetch" crossorigin>
+  <script type="module" crossorigin src="./assets/index-BfW9HsQT.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/data-Cib6eSOc.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DsqQVZSd.css">
+</head>
+<body>
+  <header class="top">
+    <h1>CERTIS</h1>
+    <div>
+      <p>A robot gripper lifts soft tissue. The aim: know before it tears.</p>
+      <p class="author">Ravi Raja</p>
+    </div>
+    <nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#next">In progress</a><a href="https://github.com/raviraja1218/certis">Code</a></nav>
+  </header>
+
+  <main class="bench">
+    <section class="stage" aria-label="3D replay">
+      <canvas id="view" tabindex="0" aria-label="Moving 3D tissue. Drag to rotate, scroll to zoom."></canvas>
+      <div class="status">
+        <p class="verdict" id="verdict" role="status"></p>
+        <p class="badge">Precomputed <span>by the physics solver, not live</span></p>
+      </div>
+      <div class="legend">
+        <div class="switch" role="group" aria-label="Colors">
+          <button type="button" id="show-risk" aria-pressed="true">Tear risk</button>
+          <button type="button" id="show-strain" aria-pressed="false">Strain</button>
+        </div>
+        <div class="scale" id="scale"></div>
+        <div class="ticks" id="ticks"></div>
+        <p id="scale-note"></p>
+      </div>
+      <button type="button" class="reset" id="reset">Reset view</button>
+    </section>
+
+    <section class="player" aria-label="Player">
+      <button type="button" class="play" id="play">Play</button>
+      <button type="button" id="back" aria-label="One step back">&#8722;1</button>
+      <button type="button" id="next" aria-label="One step forward">+1</button>
+      <div class="track">
+        <canvas id="ribbon" aria-hidden="true"></canvas>
+        <input type="range" id="step" min="0" value="0" step="1" aria-label="Gripper step">
+        <span class="tear-mark" id="tear-mark" hidden>tear</span>
+      </div>
+      <output class="count" id="count" for="step"></output>
+    </section>
+
+    <aside class="side">
+      <h2>Choose a run</h2>
+      <div class="runs" id="runs" role="group" aria-label="Runs"></div>
+      <div class="charts" id="charts">
+        <figure>
+          <figcaption>
+            <h2>Largest strain in the band</h2>
+            <p><b id="strain"></b>, <span id="share"></span> of limit</p>
+          </figcaption>
+          <div class="plot" id="strain-plot"></div>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2>Gripper force</h2>
+            <p><span class="key-line"></span>true <b id="force"></b> N <span class="key-dot"></span>sensor <b id="sensor"></b> N</p>
+          </figcaption>
+          <div class="plot" id="force-plot"></div>
+        </figure>
+      </div>
+    </aside>
+  </main>
+
+  <section class="about" aria-label="About this run">
+    <dl id="tissue"></dl>
+    <p id="why"></p>
+    <p>The colored band next to the clamp is where tearing is checked. A tear is recorded when the averaged strain there passes the tissue's limit. The simulator does not split the tissue, so a torn run keeps stretching.</p>
+    <details>
+      <summary>All numbers of this run</summary>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Step</th><th>Largest strain in the band</th><th>Share of limit</th><th>True force, N</th><th>Sensor force, N</th></tr></thead>
+          <tbody id="numbers"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="study" id="method" data-checked>
+    <h2>How CERTIS works</h2>
+    <p class="lead">Exact physics solvers predict soft tissue well, but slowly. Neural networks are fast, but they can be wrong without any warning. CERTIS makes a fast prediction and also says how far it can be trusted.</p>
+    <ol class="steps">
+      <li><h3>Predict</h3><p>A small model predicts how the tissue deforms. It combines the main shapes seen in 1,000 solver runs with corrections from neural networks. Stiffness is estimated from noisy camera points and force.</p><p class="state">Built, 28.9 times faster than the solver</p></li>
+      <li><h3>Check</h3><p>The prediction must obey the laws of elasticity. If the forces inside the tissue do not balance, something is wrong. The force felt by the gripper gives a second check.</p><p class="state">Built, both checks tested</p></li>
+      <li><h3>Add a margin</h3><p>The checks become a safety margin: how much larger the real strain could be. It was set on 200 separate runs, so that it should hold in about 90% of similar new runs.</p><p class="state">Tested on 200 unseen runs</p></li>
+      <li><h3>Act</h3><p>A controller slows down, changes its grip, asks the exact solver or stops before strain plus margin reaches the tear limit.</p><p class="state">Not built yet</p></li>
+    </ol>
+  </section>
+
+  <section class="study" id="results" data-checked>
+    <h2>What has been tested so far</h2>
+    <p class="lead">On 200 simulated lifts that the model had never seen, the true strain stayed below prediction plus margin in 92.5% of them. The margin was fixed before these lifts were opened, and they were opened once. All targets were written down before the results were known.</p>
+    <div class="pair">
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Question</th><th>Target</th><th>Result</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>Unseen lifts that stay inside the bound</td><td>83% to 96%</td><td>185 of 200</td><td>Met</td></tr>
+            <tr><td>The same on fragile, very soft or stiff tissue</td><td>at least 85%</td><td>94%</td><td>Met</td></tr>
+            <tr><td>With another material law</td><td>at least 85%</td><td>65%</td><td>Missed</td></tr>
+            <tr><td>With thick tissue and a narrow band</td><td>at least 85%</td><td>99%</td><td>Met</td></tr>
+            <tr><td>With very noisy sensors</td><td>at least 85%</td><td>98%</td><td>Met</td></tr>
+            <tr><td>Speed of the fast model compared with the solver</td><td>at least 10 times</td><td>28.9 times</td><td>Met</td></tr>
+            <tr><td>Strain error with the neural correction, compared with shapes alone</td><td>at least 10% lower</td><td>83% lower</td><td>Met</td></tr>
+            <tr><td>Stiffness estimated from the sensors, median error</td><td>below 15%</td><td>2.2%</td><td>Met</td></tr>
+            <tr><td>Can the gripper force reveal another material law? AUROC, where 1 is perfect and 0.5 is guessing</td><td>at least 0.80</td><td>0.98</td><td>Met</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="evidence">
+        <div id="coverage"></div>
+        <figcaption>
+          <p class="keys"><span class="named"><span class="key plain"></span>plain margin, always the same</span><span class="named"><span class="key frozen"></span>CERTIS margin</span><span class="named"><span class="key online"></span>CERTIS margin that grows</span></p>
+          <p>The growing margin becomes larger when the measured force does not fit the prediction. It is the one in the table for unfamiliar tissue. Each unfamiliar set has 100 lifts, and the model is not told that anything is unusual.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <h3 class="part">Were tears announced in time?</h3>
+    <p>A warning counts if it comes no later than the step in which the tissue tears. With the stop alarm, the robot also stops when the measured force does not fit the prediction.</p>
+    <div class="scroll-x">
+      <table class="warned">
+        <thead><tr><th>Tissue</th><th>Prediction without margin</th><th>CERTIS margin</th><th>Growing margin and stop alarm</th><th>Lifts stopped by the alarm</th></tr></thead>
+        <tbody>
+          <tr><td>Normal, unseen</td><td data-name="Without margin:">57 of 62</td><td data-name="CERTIS margin:">62 of 62</td><td data-name="Growing margin and stop:">62 of 62</td><td data-name="Stopped:">4%</td></tr>
+          <tr><td>Fragile, very soft or stiff</td><td data-name="Without margin:">73 of 82</td><td data-name="CERTIS margin:">82 of 82</td><td data-name="Growing margin and stop:">82 of 82</td><td data-name="Stopped:">22%</td></tr>
+          <tr><td>Another material law</td><td data-name="Without margin:">10 of 42</td><td data-name="CERTIS margin:">25 of 42</td><td data-name="Growing margin and stop:">42 of 42</td><td data-name="Stopped:">76%</td></tr>
+          <tr><td>Thick, with a narrow band</td><td data-name="Without margin:">41 of 46</td><td data-name="CERTIS margin:">46 of 46</td><td data-name="Growing margin and stop:">46 of 46</td><td data-name="Stopped:">73%</td></tr>
+          <tr><td>Very noisy sensors</td><td data-name="Without margin:">25 of 33</td><td data-name="CERTIS margin:">33 of 33</td><td data-name="Growing margin and stop:">33 of 33</td><td data-name="Stopped:">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="earlier">
+      <summary>Earlier checks of the solver and the pilot</summary>
+      <div class="pair">
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>Question</th><th>Target</th><th>Result</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>Solver error against an exact stretching formula</td><td>at most 2%</td><td>0.000002%</td><td>Met</td></tr>
+              <tr><td>Strain change on a finer mesh, median case</td><td>below 5%</td><td>4.9%</td><td>Met, after averaging over&nbsp;6 mm</td></tr>
+              <tr><td>Solver time for one gripper step</td><td>below 0.5 s</td><td>0.24 s</td><td>Met</td></tr>
+              <tr><td>Pilot lifts that tear</td><td>10% to 40%</td><td>33 of 100</td><td>Met</td></tr>
+              <tr><td>Pilot: strain error with a neural correction, compared with shapes alone</td><td>at least 10% lower</td><td>26% lower</td><td>Met</td></tr>
+              <tr><td>Pilot: does the check follow the true error? Rank correlation</td><td>at least 0.50</td><td>0.58</td><td>Borderline</td></tr>
+            </tbody>
+          </table>
+          <p>The last result is borderline because it depends on how the network happens to train: 5 trainings gave correlations from 0.45 to 0.78.</p>
+        </div>
+        <figure class="evidence">
+          <div id="scatter"></div>
+          <figcaption>
+            <p class="keys"><span class="key known"></span>assumed material law <span class="key other"></span>different material law</p>
+            <p>Each dot is one of the 30 test lifts of the pilot, predicted by the average of 5 networks. Farther right, the forces balance less well. Higher up, the strain prediction is more wrong. Rank correlation 0.56.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section class="study" id="limits" data-checked>
+    <h2>Limits</h2>
+    <ul>
+      <li>The main claim is not tested yet. No controller exists, so nothing here shows that CERTIS prevents tears. It only announces them.</li>
+      <li>With another material law, the bound held in only 65% of the lifts and missed its target. The robot has to rely on the stop alarm there.</li>
+      <li>Many warnings are early stops. With very noisy sensors the alarm stopped 100% of the lifts, so the robot would be safe but could not work.</li>
+      <li>On normal tissue, a plain margin did as well: it announced 62 of 62 tears, CERTIS 62 of 62. False alarms in lifts without a tear: 9 for the plain margin, 11 for CERTIS.</li>
+      <li>The rule for the growing margin was designed on separate trial lifts that resemble the unfamiliar sets. It has no guarantee.</li>
+      <li>Everything is simulated. No robot and no real tissue were used, and the tissue values were chosen, not measured.</li>
+      <li>Only the band next to the clamp can tear. Strain near the gripper is often higher and is not checked for tears.</li>
+      <li>Strain still depends a little on the mesh. The worst case changed by 6.8% on a finer one.</li>
+      <li>On the test laptop, Safari drew 59 frames per second. The target was 60.</li>
+    </ul>
+  </section>
+
+  <section class="study" id="next" data-checked>
+    <h2>In progress</h2>
+    <ul>
+      <li>Controller that uses the margin to slow down, change its grip or stop.</li>
+      <li>A fair comparison with simpler safety methods on the same lifts. The target is at least 50% fewer tears for at most 20% more time.</li>
+      <li>A live version of this page, where visitors can change the lift and researchers can check their own data.</li>
+    </ul>
+    <p>These are targets, not results. If one is missed, this page will say so.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Ravi Raja. The <a href="https://github.com/raviraja1218/certis">code and result files</a> are on GitHub.</p>
+    <p>Simulation only. Not a medical device. Not for clinical use.</p>
+  </footer>
+</body>
+</html>
