@@ -1,0 +1,11 @@
+{
+ "folder": "certify",
+ "files": {
+  "certify/calibrate.py": "a082d3d3123f2577a0e27a7adb22e4bb9259c9f35e0bc3070c7d056f204f7da2",
+  "certify/coverage.py": "1a9232bffdb51da22cb2060b6e4dceae474aaafd6305206859735a109358aac1",
+  "certify/live.py": "67e35304f7d29dea27459a77c84a0f7ed21bc566b16a873a86198efed66fb67b",
+  "certify/ood.py": "542d6967164872c0988a20cd53474251667ab3b80776fff5db1d3023afc8731f",
+  "certify/residual.py": "9ba00140f39459231524a5964bd00ad32c299897acf7d53f9b40051e900b362c",
+  "certify/signals.py": "61ebef4ca844377ec68a8d3e4b2054c69c4392cc52169eddf766011ea3c11526"
+ }
+}

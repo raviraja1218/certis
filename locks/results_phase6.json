@@ -1,0 +1,21 @@
+{
+ "folder": "results/phase6",
+ "files": {
+  "results/phase6/calib_v1.json": "ad56d15c6f4dc6157e10c12db3021a39dd6796129c10caee5b8c08a70708a780",
+  "results/phase6/calibration.png": "456288ec9447bb9442fb8b1c0e1be06f19a0b0b83eb4a9f33486c0b36777d836",
+  "results/phase6/calibration_runs.npz": "06e539707c0b028a30ec2a121aef73151c2a36259790e9e349ccc5777ba23600",
+  "results/phase6/coverage_ood.json": "664e456a574c687878b5faf2ef252c93a731f394e6448c020f0757fa82b6a780",
+  "results/phase6/coverage_ood.png": "63edb1defbb5f7e5e5f0f451c285b1042d3ef60c89553d92524df858cefaaf6b",
+  "results/phase6/coverage_test.json": "d0c28786f3a2ad8cdf127eed6dd2e7bd79a5353f7d218498c795d087fdc69fae",
+  "results/phase6/coverage_test.png": "158ac79b4ac7588f1af348e215c93c91a501a5b6c0ff322cc741f1f6e06bed4a",
+  "results/phase6/force_mismatch.png": "686ecc314c5828c0471b681dae1c37f0377b57cfe6fc0ee57df20e53bc19b171",
+  "results/phase6/ood_runs.npz": "5a20631e3549b1ea0651ae30e47c4c019a8acc3b9e93ca4a7069d1f5fcee4a24",
+  "results/phase6/plan.yaml": "d9b6c8c8f21bd233d5269b617c52a34c3bf381ef38044b25bf08913e1076633e",
+  "results/phase6/residual.png": "b7acc45de70faa42bb92e50c7fdadd898fad71203793f1c5a2222b63a1fa4c88",
+  "results/phase6/residual_tests.json": "26bdc1b4dbe18269618433e3955bd0b6f2679b02ea1a39aabfba8592c17b89e0",
+  "results/phase6/signals.json": "73b65161c499beff4c841abefae96dde0240519918c3e66c436b2bef25fb141d",
+  "results/phase6/signals.png": "c4c54cf575c49270349ab371d13627a9b7e4568907262adc988c9aa5d42c649a",
+  "results/phase6/test_log.txt": "593a01f99b9df00aeb864d5a69b5fc1a9e298683eb8eb782ed583bceacca59ff",
+  "results/phase6/test_runs.npz": "0aa5908df37de591d84532dc6d51492d3ccc389e6729c683e955dc6b698620d5"
+ }
+}
