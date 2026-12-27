@@ -7,7 +7,7 @@
   <title>CERTIS: when does soft tissue tear?</title>
   <meta name="author" content="Ravi Raja">
   <meta property="og:title" content="CERTIS: when does soft tissue tear?">
-  <meta property="og:description" content="Interactive replays of a simulated robot gripper lifting soft tissue. Independent project by Ravi Raja.">
+  <meta property="og:description" content="Interactive replays of a simulated robot gripper lifting soft tissue. By Ravi Raja.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1116'/><path d='M5 23c8 0 10-13 22-13' stroke='%232dd4bf' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
   <link rel="preload" href="/data/runs.json" as="fetch" crossorigin>
   <link rel="preload" href="/data/run_10043.bin" as="fetch" crossorigin>
@@ -18,7 +18,7 @@
     <h1>CERTIS</h1>
     <div>
       <p>A robot gripper lifts soft tissue. The aim: know before it tears.</p>
-      <p class="author">Ravi Raja, independent project</p>
+      <p class="author">Ravi Raja</p>
     </div>
     <nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#next">In progress</a><a href="https://github.com/raviraja1218/certis">Code</a></nav>
   </header>
@@ -92,53 +92,97 @@
   </section>
 
   <section class="study" id="method" data-checked>
-    <h2>How CERTIS is meant to work</h2>
-    <p class="lead">Exact physics solvers predict soft tissue well, but slowly. Neural networks are fast, but they can be wrong without any warning. CERTIS aims for a fast prediction that also says how far it can be trusted.</p>
+    <h2>How CERTIS works</h2>
+    <p class="lead">Exact physics solvers predict soft tissue well, but slowly. Neural networks are fast, but they can be wrong without any warning. CERTIS makes a fast prediction and also says how far it can be trusted.</p>
     <ol class="steps">
-      <li><h3>Predict</h3><p>A small model predicts how the tissue deforms. It combines the main shapes seen in solver runs with corrections from a neural network.</p><p class="state">Tested in a pilot</p></li>
-      <li><h3>Check</h3><p>The prediction must obey the laws of elasticity. If the forces inside the tissue do not balance, something is wrong. The force felt by the gripper gives a second check.</p><p class="state">Force balance tested in a pilot, gripper check still open</p></li>
-      <li><h3>Add a margin</h3><p>The check becomes a safety margin: how much larger the real strain could be. It is set on separate runs, so that it should hold in about {{hold}} of similar new runs.</p><p class="state">Not built yet</p></li>
+      <li><h3>Predict</h3><p>A small model predicts how the tissue deforms. It combines the main shapes seen in {{train}} solver runs with corrections from neural networks. Stiffness is estimated from noisy camera points and force.</p><p class="state">Built, {{speedup}} times faster than the solver</p></li>
+      <li><h3>Check</h3><p>The prediction must obey the laws of elasticity. If the forces inside the tissue do not balance, something is wrong. The force felt by the gripper gives a second check.</p><p class="state">Built, both checks tested</p></li>
+      <li><h3>Add a margin</h3><p>The checks become a safety margin: how much larger the real strain could be. It was set on {{cal}} separate runs, so that it should hold in about {{hold}} of similar new runs.</p><p class="state">Tested on {{test}} unseen runs</p></li>
       <li><h3>Act</h3><p>A controller slows down, changes its grip, asks the exact solver or stops before strain plus margin reaches the tear limit.</p><p class="state">Not built yet</p></li>
     </ol>
   </section>
 
   <section class="study" id="results" data-checked>
     <h2>What has been tested so far</h2>
-    <p class="lead">The exact solver works and was checked. On a pilot of {{runs}} simulated lifts, the physics check followed the true error of the fast model, but only moderately. All targets were written down before the results were known.</p>
+    <p class="lead">On {{test}} simulated lifts that the model had never seen, the true strain stayed below prediction plus margin in {{coverage}} of them. The margin was fixed before these lifts were opened, and they were opened once. All targets were written down before the results were known.</p>
     <div class="pair">
       <div class="scroll-x">
         <table>
           <thead><tr><th>Question</th><th>Target</th><th>Result</th><th>Outcome</th></tr></thead>
           <tbody>
-            <tr><td>Solver error against an exact stretching formula</td><td>at most {{stretch_target}}</td><td>{{stretch}}</td><td>{{stretch_verdict}}</td></tr>
-            <tr><td>Strain change on a finer mesh, median case</td><td>below {{mesh_target}}</td><td>{{mesh}}</td><td>{{mesh_verdict}}, after averaging over&nbsp;{{radius}}</td></tr>
-            <tr><td>Solver time for one gripper step</td><td>below {{step_target}}</td><td>{{step}}</td><td>{{step_verdict}}</td></tr>
-            <tr><td>Pilot lifts that tear</td><td>{{tear_low}} to {{tear_high}}</td><td>{{torn}} of {{runs}}</td><td>{{tear_verdict}}</td></tr>
-            <tr><td>Strain error with the neural correction, compared with shapes alone</td><td>at least {{gain_target}} lower</td><td>{{gain}} lower</td><td>{{gain_verdict}}</td></tr>
-            <tr><td>Does the check follow the true error? Rank correlation</td><td>at least {{follow_target}}</td><td>{{follow}}</td><td>{{follow_verdict}}</td></tr>
+            <tr><td>Unseen lifts that stay inside the bound</td><td>{{coverage_low}} to {{coverage_high}}</td><td>{{covered}} of {{test}}</td><td>{{coverage_verdict}}</td></tr>
+            <tr><td>The same on fragile, very soft or stiff tissue</td><td>at least {{ood_target}}</td><td>{{ood_material}}</td><td>{{ood_material_verdict}}</td></tr>
+            <tr><td>With another material law</td><td>at least {{ood_target}}</td><td>{{ood_model}}</td><td>{{ood_model_verdict}}</td></tr>
+            <tr><td>With thick tissue and a narrow band</td><td>at least {{ood_target}}</td><td>{{ood_shape}}</td><td>{{ood_shape_verdict}}</td></tr>
+            <tr><td>With very noisy sensors</td><td>at least {{ood_target}}</td><td>{{ood_noise}}</td><td>{{ood_noise_verdict}}</td></tr>
+            <tr><td>Speed of the fast model compared with the solver</td><td>at least {{faster}} times</td><td>{{speedup}} times</td><td>{{speed_verdict}}</td></tr>
+            <tr><td>Strain error with the neural correction, compared with shapes alone</td><td>at least {{correction_target}} lower</td><td>{{correction}} lower</td><td>{{correction_verdict}}</td></tr>
+            <tr><td>Stiffness estimated from the sensors, median error</td><td>below {{stiffness_target}}</td><td>{{stiffness}}</td><td>{{stiffness_verdict}}</td></tr>
+            <tr><td>Can the gripper force reveal another material law? AUROC, where {{perfect}} is perfect and {{guess}} is guessing</td><td>at least {{law_target}}</td><td>{{law}}</td><td>{{law_verdict}}</td></tr>
           </tbody>
         </table>
       </div>
       <figure class="evidence">
-        <div id="scatter"></div>
+        <div id="coverage"></div>
         <figcaption>
-          <p class="keys"><span class="key known"></span>assumed material law <span class="key other"></span>different material law</p>
-          <p>Each dot is one of the {{test_pilot}} test lifts, predicted by the average of {{networks}} networks. Farther right, the forces balance less well. Higher up, the strain prediction is more wrong. Rank correlation {{follow_average}}.</p>
+          <p class="keys"><span class="named"><span class="key plain"></span>plain margin, always the same</span><span class="named"><span class="key frozen"></span>CERTIS margin</span><span class="named"><span class="key online"></span>CERTIS margin that grows</span></p>
+          <p>The growing margin becomes larger when the measured force does not fit the prediction. It is the one in the table for unfamiliar tissue. Each unfamiliar set has {{outside_each}} lifts, and the model is not told that anything is unusual.</p>
         </figcaption>
       </figure>
     </div>
-    <p>The last result is borderline because it depends on how the network happens to train: {{networks}} trainings gave correlations from {{follow_low}} to {{follow_high}}. Averaging them lowers the strain error to {{gain_average}} below shapes alone. Adding how much the networks disagree raises the correlation to {{follow_both}}. Both numbers come from the same {{test_pilot}} test lifts, so they guide the design but do not prove it.</p>
+    <h3 class="part">Were tears announced in time?</h3>
+    <p>A warning counts if it comes no later than the step in which the tissue tears. With the stop alarm, the robot also stops when the measured force does not fit the prediction.</p>
+    <div class="scroll-x">
+      <table class="warned">
+        <thead><tr><th>Tissue</th><th>Prediction without margin</th><th>CERTIS margin</th><th>Growing margin and stop alarm</th><th>Lifts stopped by the alarm</th></tr></thead>
+        <tbody>
+          <tr><td>Normal, unseen</td><td data-name="Without margin:">{{warned_none_test}}</td><td data-name="CERTIS margin:">{{warned_frozen_test}}</td><td data-name="Growing margin and stop:">{{warned_stop_test}}</td><td data-name="Stopped:">{{stopped_test}}</td></tr>
+          <tr><td>Fragile, very soft or stiff</td><td data-name="Without margin:">{{warned_none_ood_material}}</td><td data-name="CERTIS margin:">{{warned_frozen_ood_material}}</td><td data-name="Growing margin and stop:">{{warned_stop_ood_material}}</td><td data-name="Stopped:">{{stopped_ood_material}}</td></tr>
+          <tr><td>Another material law</td><td data-name="Without margin:">{{warned_none_ood_model}}</td><td data-name="CERTIS margin:">{{warned_frozen_ood_model}}</td><td data-name="Growing margin and stop:">{{warned_stop_ood_model}}</td><td data-name="Stopped:">{{stopped_ood_model}}</td></tr>
+          <tr><td>Thick, with a narrow band</td><td data-name="Without margin:">{{warned_none_ood_shape}}</td><td data-name="CERTIS margin:">{{warned_frozen_ood_shape}}</td><td data-name="Growing margin and stop:">{{warned_stop_ood_shape}}</td><td data-name="Stopped:">{{stopped_ood_shape}}</td></tr>
+          <tr><td>Very noisy sensors</td><td data-name="Without margin:">{{warned_none_ood_noise}}</td><td data-name="CERTIS margin:">{{warned_frozen_ood_noise}}</td><td data-name="Growing margin and stop:">{{warned_stop_ood_noise}}</td><td data-name="Stopped:">{{stopped_ood_noise}}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="earlier">
+      <summary>Earlier checks of the solver and the pilot</summary>
+      <div class="pair">
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>Question</th><th>Target</th><th>Result</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>Solver error against an exact stretching formula</td><td>at most {{stretch_target}}</td><td>{{stretch}}</td><td>{{stretch_verdict}}</td></tr>
+              <tr><td>Strain change on a finer mesh, median case</td><td>below {{mesh_target}}</td><td>{{mesh}}</td><td>{{mesh_verdict}}, after averaging over&nbsp;{{radius}}</td></tr>
+              <tr><td>Solver time for one gripper step</td><td>below {{step_target}}</td><td>{{step}}</td><td>{{step_verdict}}</td></tr>
+              <tr><td>Pilot lifts that tear</td><td>{{tear_low}} to {{tear_high}}</td><td>{{torn}} of {{runs}}</td><td>{{tear_verdict}}</td></tr>
+              <tr><td>Pilot: strain error with a neural correction, compared with shapes alone</td><td>at least {{gain_target}} lower</td><td>{{gain}} lower</td><td>{{gain_verdict}}</td></tr>
+              <tr><td>Pilot: does the check follow the true error? Rank correlation</td><td>at least {{follow_target}}</td><td>{{follow}}</td><td>{{follow_verdict}}</td></tr>
+            </tbody>
+          </table>
+          <p>The last result is borderline because it depends on how the network happens to train: {{networks}} trainings gave correlations from {{follow_low}} to {{follow_high}}.</p>
+        </div>
+        <figure class="evidence">
+          <div id="scatter"></div>
+          <figcaption>
+            <p class="keys"><span class="key known"></span>assumed material law <span class="key other"></span>different material law</p>
+            <p>Each dot is one of the {{test_pilot}} test lifts of the pilot, predicted by the average of {{networks}} networks. Farther right, the forces balance less well. Higher up, the strain prediction is more wrong. Rank correlation {{follow_average}}.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </details>
   </section>
 
   <section class="study" id="limits" data-checked>
     <h2>Limits</h2>
     <ul>
-      <li>The main claim is not tested yet. No controller exists, so nothing here shows that CERTIS prevents tears.</li>
+      <li>The main claim is not tested yet. No controller exists, so nothing here shows that CERTIS prevents tears. It only announces them.</li>
+      <li>With another material law, the bound held in only {{ood_model}} of the lifts and missed its target. The robot has to rely on the stop alarm there.</li>
+      <li>Many warnings are early stops. With very noisy sensors the alarm stopped {{stopped_ood_noise}} of the lifts, so the robot would be safe but could not work.</li>
+      <li>On normal tissue, a plain margin did as well: it announced {{plain_warned}} tears, CERTIS {{warned_frozen_test}}. False alarms in lifts without a tear: {{plain_false}} for the plain margin, {{certis_false}} for CERTIS.</li>
+      <li>The rule for the growing margin was designed on separate trial lifts that resemble the unfamiliar sets. It has no guarantee.</li>
       <li>Everything is simulated. No robot and no real tissue were used, and the tissue values were chosen, not measured.</li>
       <li>Only the band next to the clamp can tear. Strain near the gripper is often higher and is not checked for tears.</li>
-      <li>The pilot is small. The fast model learned from {{train_pilot}} lifts, and only {{other_law}} of all {{runs}} used a different material law.</li>
       <li>Strain still depends a little on the mesh. The worst case changed by {{mesh_worst}} on a finer one.</li>
-      <li>The gripper force may be a weak way to notice a wrong material law. An early trial pointed that way.</li>
       <li>On the test laptop, Safari drew {{safari}} frames per second. The target was {{frames_target}}.</li>
     </ul>
   </section>
@@ -146,17 +190,15 @@
   <section class="study" id="next" data-checked>
     <h2>In progress</h2>
     <ul>
-      <li>Full dataset: {{train}} lifts for training, {{cal}} for setting the margin, {{test}} for testing and {{outside}} with unfamiliar tissue, material laws, shapes or noise.</li>
-      <li>Final fast model, at least {{faster}} times faster than the solver.</li>
-      <li>Safety margin, tested on lifts that the model has never seen.</li>
-      <li>Controller, compared with simpler safety methods. The target is at least {{fewer_tears}} fewer tears for at most {{extra_time}} more time.</li>
-      <li>A live version of this page, where visitors can change the lift and check their own data.</li>
+      <li>Controller that uses the margin to slow down, change its grip or stop.</li>
+      <li>A fair comparison with simpler safety methods on the same lifts. The target is at least {{fewer_tears}} fewer tears for at most {{extra_time}} more time.</li>
+      <li>A live version of this page, where visitors can change the lift and researchers can check their own data.</li>
     </ul>
     <p>These are targets, not results. If one is missed, this page will say so.</p>
   </section>
 
   <footer class="foot">
-    <p>Ravi Raja, independent project. The <a href="https://github.com/raviraja1218/certis">code and result files</a> are on GitHub.</p>
+    <p>Ravi Raja. The <a href="https://github.com/raviraja1218/certis">code and result files</a> are on GitHub.</p>
     <p>Simulation only. Not a medical device. Not for clinical use.</p>
   </footer>
 </body>

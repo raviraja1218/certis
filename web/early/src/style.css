@@ -137,6 +137,23 @@ a:hover { color: var(--teal); }
 .key { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 50%; }
 .key.other { margin-left: 1rem; border: 2px solid var(--amber); }
 
+.evidence .goal { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.evidence .plain { fill: var(--amber); background: var(--amber); stroke: var(--ground); }
+.evidence .frozen { fill: var(--ground); stroke: var(--text); stroke-width: 2; }
+.evidence .online { fill: var(--teal); background: var(--teal); stroke: var(--ground); }
+.keys span { display: inline-block; }
+.keys .named { margin-right: 1.1rem; }
+.key.plain { border-radius: 0; }
+.key.frozen { border: 2px solid var(--text); }
+.study h3.part { margin: 2.2rem 0 0.6rem; font-size: 1.15rem; font-weight: 650; }
+.earlier { margin-top: 2rem; }
+.earlier summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.earlier .pair { margin-top: 1.2rem; }
+.warned { max-width: 58rem; }
+.study .warned { margin-top: 0.8rem; }
+.study .warned td { font-weight: 400; }
+.earlier .scroll-x p { margin-top: 1rem; }
+
 .foot { display: grid; gap: 0.6rem; max-width: 46rem; margin-top: 2.5rem; padding: 1.5rem; font-size: 0.9rem; color: var(--soft); }
 
 @media (max-width: 60rem) {
@@ -155,6 +172,8 @@ a:hover { color: var(--teal); }
   .study td:first-child { font-weight: 600; }
   .study td:nth-child(2)::before { content: 'Target: '; }
   .study td:nth-child(3)::before { content: 'Result: '; font-weight: 400; }
+  .study .warned td { grid-column: 1 / -1; }
+  .study .warned td::before { content: attr(data-name) ' '; font-weight: 400; color: var(--soft); }
 
   .status { left: 1rem; top: 0.7rem; max-width: none; }
   .verdict { font-size: 1.2rem; }

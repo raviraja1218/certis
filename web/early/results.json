@@ -42,7 +42,58 @@
   "fewer_tears": "50%",
   "extra_time": "20%",
   "safari": "59",
-  "frames_target": "60"
+  "frames_target": "60",
+  "speedup": "28.9",
+  "speed_verdict": "Met",
+  "correction_target": "10%",
+  "correction": "83%",
+  "correction_verdict": "Met",
+  "stiffness_target": "15%",
+  "stiffness": "2.2%",
+  "stiffness_verdict": "Met",
+  "law_target": "0.80",
+  "law": "0.98",
+  "law_verdict": "Met",
+  "perfect": "1",
+  "guess": "0.5",
+  "coverage": "92.5%",
+  "covered": "185",
+  "coverage_verdict": "Met",
+  "coverage_low": "83%",
+  "coverage_high": "96%",
+  "ood_target": "85%",
+  "plain_warned": "62 of 62",
+  "plain_false": "9",
+  "certis_false": "11",
+  "outside_each": "100",
+  "stopped_test": "4%",
+  "warned_none_test": "57 of 62",
+  "warned_frozen_test": "62 of 62",
+  "warned_stop_test": "62 of 62",
+  "stopped_ood_material": "22%",
+  "warned_none_ood_material": "73 of 82",
+  "warned_frozen_ood_material": "82 of 82",
+  "warned_stop_ood_material": "82 of 82",
+  "ood_material": "94%",
+  "ood_material_verdict": "Met",
+  "stopped_ood_model": "76%",
+  "warned_none_ood_model": "10 of 42",
+  "warned_frozen_ood_model": "25 of 42",
+  "warned_stop_ood_model": "42 of 42",
+  "ood_model": "65%",
+  "ood_model_verdict": "Missed",
+  "stopped_ood_shape": "73%",
+  "warned_none_ood_shape": "41 of 46",
+  "warned_frozen_ood_shape": "46 of 46",
+  "warned_stop_ood_shape": "46 of 46",
+  "ood_shape": "99%",
+  "ood_shape_verdict": "Met",
+  "stopped_ood_noise": "100%",
+  "warned_none_ood_noise": "25 of 33",
+  "warned_frozen_ood_noise": "33 of 33",
+  "warned_stop_ood_noise": "33 of 33",
+  "ood_noise": "98%",
+  "ood_noise_verdict": "Met"
  },
  "dots": [
   [
@@ -195,5 +246,40 @@
    0.02493,
    true
   ]
- ]
+ ],
+ "coverage": {
+  "target": 0.85,
+  "rows": [
+   {
+    "name": "Normal,|unseen",
+    "plain": 0.905,
+    "frozen": 0.925,
+    "online": 0.98
+   },
+   {
+    "name": "Fragile, soft|or stiff",
+    "plain": 0.96,
+    "frozen": 0.89,
+    "online": 0.94
+   },
+   {
+    "name": "Another|material law",
+    "plain": 0.23,
+    "frozen": 0.22,
+    "online": 0.65
+   },
+   {
+    "name": "Thick tissue,|narrow band",
+    "plain": 0.62,
+    "frozen": 0.99,
+    "online": 0.99
+   },
+   {
+    "name": "Very noisy|sensors",
+    "plain": 0.64,
+    "frozen": 0.56,
+    "online": 0.98
+   }
+  ]
+ }
 }
